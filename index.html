@@ -1,254 +1,211 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2546C4">
 <title>Shopping rhythm</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --paper:#E9ECE2;
-    --paper-deep:#D6DCC8;
-    --card:#F7F8F2;
-    --ink:#1B2117;
-    --ink2:#5D6555;
-    --line:#D2D7C7;
-    --beet:#8A2846;
-    --beet-deep:#5E1A30;
-    --leaf:#4C6B36;
-    --radius:10px;
-    --radius-sm:6px;
-    --serif:"Fraunces",Georgia,"Times New Roman",serif;
-    --sans:"Karla",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,sans-serif;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    background:var(--paper);
-    color:var(--ink);
-    font-family:var(--sans);
-    font-size:16px;
-    line-height:1.45;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:620px;margin:0 auto;padding:0 18px 80px}
+:root{
+  --ink:#14204A; --ink2:#53608A; --cobalt:#2546C4; --cobalt-deep:#1A3397;
+  --ground:#fff; --rail:#EEF3FB; --line:#D5DEEE;
+  --butter:#FFE08A; --tomato:#C5341F; --basil:#1F7A3C; --mint:#D3F0DA;
+  --head:"Gabarito","Trebuchet MS",sans-serif; --body:"Figtree","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.45 var(--body);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--head);line-height:1.08;text-wrap:balance}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+[hidden]{display:none!important}
 
-  /* ---- masthead ---- */
-  .masthead{
-    position:sticky;top:0;z-index:5;background:var(--paper);
-    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
-    padding:20px 0 14px;
-  }
-  .mark{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.01em}
-  .mark span{color:var(--beet)}
-  .saved{font-size:13px;color:var(--ink2);opacity:0;transition:opacity .4s}
-  .saved.on{opacity:1}
-  .mast-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-  .spacesel{font-size:13px;padding:6px 10px;min-width:0;max-width:160px}
-  .acct{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink2)}
-  .acct img{width:22px;height:22px;border-radius:50%;display:block}
-  .acct button{font:inherit;font-size:12px;color:var(--ink2);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0}
-  .acct button:hover{color:var(--beet)}
-  .signin-btn{
-    font:inherit;font-size:13px;color:var(--ink);background:none;border:1px solid var(--line);
-    border-radius:100px;padding:6px 13px;cursor:pointer;transition:border-color .15s,color .15s;
-  }
-  .signin-btn:hover{border-color:var(--beet);color:var(--beet)}
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:var(--cobalt);color:#fff;display:flex;align-items:center;gap:28px;padding:0 28px;height:64px}
+.top :focus-visible{outline-color:#fff}
+.mark{font:800 22px/1 var(--head);white-space:nowrap}
+.tabs{display:flex;gap:4px;align-self:stretch;align-items:flex-end}
+.tab{border:0;background:none;color:#D4DEFF;font:700 18px/1 var(--head);padding:0 20px;height:48px;border-radius:12px 12px 0 0;display:flex;align-items:center;gap:8px}
+.tab:hover{color:#fff}
+.tab[aria-selected=true]{background:var(--ground);color:var(--ink)}
+.tab i{font:700 13px/1 var(--body);background:var(--butter);color:var(--ink);border-radius:20px;padding:4px 8px}
+.acc{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:14px}
+.saved{opacity:0;transition:opacity .3s}.saved.on{opacity:1}
+.spacesel{background:var(--cobalt-deep);color:#fff;border:0;border-radius:8px;padding:9px 10px;max-width:150px}
+.acct{display:flex;align-items:center;gap:8px}
+.acct img{width:28px;height:28px;border-radius:50%}
+.top .linkbtn,.acct button{border:0;background:none;color:#fff;text-decoration:underline;text-underline-offset:3px;padding:8px 4px}
+.signin-btn{border:0;background:#fff;color:var(--cobalt);font-weight:700;border-radius:8px;padding:9px 14px}
 
-  /* ---- tabs ---- */
-  .tabs{
-    position:sticky;top:37px;z-index:5;background:var(--paper);
-    display:flex;gap:22px;border-bottom:1px solid var(--line);margin-bottom:26px;
-  }
-  .tab{
-    appearance:none;background:none;border:0;padding:0 0 11px;margin-bottom:-1px;
-    font-family:var(--sans);font-size:15px;color:var(--ink2);cursor:pointer;
-    border-bottom:2px solid transparent;transition:color .15s,border-color .15s;
-  }
-  .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--beet);font-weight:700}
-  .tab:hover{color:var(--ink)}
-  .tab:focus-visible{outline:2px solid var(--beet);outline-offset:3px}
+/* shared controls */
+.btn{border:0;background:var(--cobalt);color:#fff;font-weight:700;border-radius:10px;padding:12px 18px;min-height:44px}
+.btn:hover{background:var(--cobalt-deep)}
+.btn.soft{background:var(--rail);color:var(--cobalt-deep)}.btn.soft:hover{background:var(--line)}
+.btn.butter{background:var(--butter);color:var(--ink)}.btn.butter:hover{background:#FFD564}
+.btn.danger{background:none;color:var(--tomato);padding-inline:0;text-decoration:underline;text-underline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:7px 11px;font-size:14px;font-weight:500;line-height:1.2}
+.chip:hover{border-color:var(--cobalt)}
+.chip[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.kitchen .chip[aria-pressed=true]{background:var(--mint);border-color:var(--basil);color:#0F4F25}
+input[type=text],input[type=number],select.sel,textarea{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:11px 13px;min-height:44px;width:100%}
+textarea{min-height:120px;resize:vertical}
+label.f{display:block;font-weight:600;font-size:14px}
+label.f>*{margin-top:6px;font-weight:400;font-size:16px}
+.row{display:flex;gap:10px;align-items:center}
+.note{color:var(--ink2);font-size:14px}
 
-  /* ---- home / hero ---- */
-  .hero{padding:6px 0 30px}
-  .herotop{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
-  .greet{font-size:14px;color:var(--ink2);margin:0 0 8px}
-  .herostat{font-family:var(--serif);font-size:40px;line-height:1.08;letter-spacing:-.02em;margin:0}
-  .herostat b{color:var(--beet);font-weight:600}
-  .herospan{font-size:14px;color:var(--ink2);margin:8px 0 0}
-  .heroicon{flex:none;margin-top:2px}
-  .herocta{margin-top:22px;display:inline-block}
+/* cook */
+.cook{display:grid;grid-template-columns:312px minmax(0,1fr);min-height:calc(100vh - 64px)}
+.rail{background:var(--rail);padding:26px 24px 40px;position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto;display:flex;flex-direction:column;gap:26px}
+.rail h3{font-size:17px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rail h3 output{color:var(--cobalt)}
+input[type=range]{width:100%;accent-color:var(--cobalt);height:28px;margin:0;cursor:pointer}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;border-radius:7px;padding:9px 4px;font-size:14px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--cobalt);color:#fff}
+.plain{border:0;background:none;padding:4px 0;color:var(--cobalt);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.main{padding:32px 36px 70px;min-width:0}
+.lead{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:26px;min-height:52px}
+.lead h1{font-size:clamp(27px,2.7vw,42px);font-weight:800;letter-spacing:-.015em}
+.lead .row{flex:none}
+.pmenu{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(206px,1fr));gap:28px 18px}
+.meal{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;min-width:0;border-radius:18px}
+.tile{display:block;position:relative;border-radius:18px;padding:9% 9% 7%;background:var(--t)}
+.tile .dish{width:100%;height:auto;display:block;overflow:visible;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.meal:hover .dish{transform:rotate(9deg) scale(1.05)}
+.flag{position:absolute;left:10px;top:10px;background:#fff;border-radius:7px;padding:5px 9px;font-size:13px;font-weight:700;line-height:1.1}
+.flag.plan{left:auto;right:10px;background:var(--cobalt);color:#fff}
+.meal b{display:block;font:700 18px/1.15 var(--head);margin-top:11px;text-wrap:balance}
+.meal .meta{display:block;font-size:14px;color:var(--ink2);margin-top:4px}
+.meal .need{display:block;font-size:14px;margin-top:2px;color:var(--tomato)}
+.meal .need.ok{color:var(--basil);font-weight:700}
+.t-Rice{--t:#BFD9F2}.t-Bread{--t:#FFE08A}.t-Wraps{--t:#FFC9BC}.t-Veg{--t:#BFE5C7}.t-Potatoes{--t:#D9CDF5}.t-Pasta{--t:#FFD3A1}.t-Yoghurt{--t:#B9E8E4}.t-Other{--t:#D5DEEE}
+.none{background:var(--rail);border-radius:18px;padding:40px 28px;max-width:560px}
+.none p{margin:8px 0 18px}
+.links{margin-top:56px;border-top:2px solid var(--line);padding-top:28px}
+.links h2{font-size:26px;margin-bottom:14px}
+.linkform{display:grid;grid-template-columns:2fr 1fr auto;gap:10px;max-width:820px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(206px,1fr));gap:18px;margin-top:22px}
+.lcard{position:relative}
+.lcard a{color:inherit;text-decoration:none;font-weight:600;display:block}
+.lcard img,.lcard .host{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--rail);display:grid;place-items:center;margin-bottom:8px;color:var(--ink2);overflow:hidden}
+.x{border:0;background:none;width:40px;height:40px;border-radius:10px;font-size:22px;line-height:1;color:var(--ink2);flex:none}
+.x:hover{background:var(--rail);color:var(--tomato)}
+.lcard .x{position:absolute;right:6px;top:6px;background:#fff}
 
-  /* ---- week header ---- */
-  .weekbar{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:6px}
-  .weekdate{font-family:var(--serif);font-size:34px;line-height:1.08;font-weight:400;letter-spacing:-.02em;margin:0}
-  .weekdate em{font-style:normal;color:var(--ink2)}
-  .nav{display:flex;gap:6px;flex:none;padding-top:6px}
-  .nav button{
-    width:36px;height:36px;border:1px solid var(--line);background:var(--card);border-radius:var(--radius-sm);
-    color:var(--ink);cursor:pointer;font-size:15px;line-height:1;display:grid;place-items:center;
-    transition:border-color .15s,transform .1s;
-  }
-  .nav button:hover{border-color:var(--ink2)}
-  .nav button:active{transform:scale(.94)}
-  .nav button:focus-visible{outline:2px solid var(--beet);outline-offset:2px}
-  .status{color:var(--ink2);font-size:14px;margin:0 0 4px}
-  .today{display:inline-block;margin-bottom:22px;font-size:14px;color:var(--beet);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+/* recipe + forms */
+dialog{border:0;padding:0;color:inherit;background:#fff;border-radius:24px;width:min(1000px,calc(100vw - 48px));max-height:calc(100dvh - 48px);overflow:hidden}
+dialog::backdrop{background:rgba(20,32,74,.62)}
+.rec{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);height:min(720px,calc(100dvh - 48px))}
+.rec-art{background:var(--t);padding:34px;display:flex;flex-direction:column;justify-content:center;gap:26px;overflow:auto}
+.rec-art .dish{width:100%;max-width:310px;margin:0 auto;display:block;overflow:visible}
+.rec-ing{display:flex;flex-wrap:wrap;gap:6px}
+.rec-ing button{border:0;background:#fff;border-radius:8px;padding:8px 11px;font-size:14px;font-weight:600;color:var(--tomato)}
+.rec-ing button[aria-pressed=true]{color:var(--basil)}
+.rec-ing button::before{content:"Need ";font-weight:400}
+.rec-ing button[aria-pressed=true]::before{content:"\2713  "}
+.rec-body{padding:34px 36px;overflow:auto}
+.rec-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.rec-head h2{font-size:33px;font-weight:800}
+.rec-body .facts{margin:10px 0 18px;color:var(--ink2)}
+.rec-body ol{margin:22px 0;padding:0;list-style:none;counter-reset:s}
+.rec-body li{counter-increment:s;padding:0 0 16px 46px;position:relative;font-size:17px}
+.rec-body li::before{content:counter(s);position:absolute;left:0;top:-3px;width:32px;height:32px;border-radius:50%;background:var(--rail);color:var(--cobalt);font:800 17px/32px var(--head);text-align:center}
+.cup{background:var(--rail);border-radius:12px;padding:13px 16px}
+.form{padding:32px 34px;overflow:auto;max-height:calc(100dvh - 48px);display:grid;gap:18px}
+.form h2{font-size:29px}
+.two{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+dialog.small{width:min(680px,calc(100vw - 32px))}
 
-  /* ---- aisle groups ---- */
-  .aisle{margin-bottom:26px}
-  .aisle h2{
-    font-family:var(--sans);font-size:13px;font-weight:700;color:var(--ink2);
-    margin:0 0 8px;display:flex;align-items:center;gap:10px;
-  }
-  .aisle h2::after{content:"";flex:1;height:1px;background:var(--line)}
-  .row{
-    display:flex;align-items:center;gap:12px;width:100%;text-align:left;
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:12px 14px;margin-bottom:6px;cursor:pointer;font:inherit;color:inherit;
-    transition:background .15s,border-color .15s,opacity .15s;
-  }
-  .row:hover{border-color:var(--ink2)}
-  .row:focus-visible{outline:2px solid var(--beet);outline-offset:2px}
-  .box{
-    width:20px;height:20px;flex:none;border:1.5px solid var(--ink2);border-radius:5px;
-    display:grid;place-items:center;background:#fff;
-    transition:background .15s,border-color .15s,transform .15s;
-  }
-  .box svg{opacity:0;width:12px;height:12px;transform:scale(.5);transition:opacity .15s,transform .15s}
-  .row.got{background:transparent;border-color:transparent}
-  .row.got .name{color:var(--ink2);text-decoration:line-through;text-decoration-thickness:1px}
-  .row.got .box{background:var(--leaf);border-color:var(--leaf);transform:scale(1.06)}
-  .row.got .box svg{opacity:1;transform:scale(1)}
-  .name{flex:1;min-width:0}
+/* shop */
+.shop{padding:30px 36px 70px}
+.weeks{display:grid;grid-template-columns:44px repeat(6,minmax(0,1fr)) 44px;gap:8px;margin-bottom:30px}
+.week,.warr{border:0;background:var(--rail);border-radius:12px;padding:12px 14px;text-align:left;min-width:0;font-weight:600;font-size:15px}
+.warr{text-align:center;padding:0;font-size:22px;color:var(--cobalt)}
+.week:hover,.warr:hover{background:var(--line)}
+.week[aria-pressed=true]{background:var(--butter)}
+.week span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.week small{display:block;color:var(--ink2);font-size:13px;font-weight:400;margin-top:1px}
+.week[aria-pressed=true] small{color:var(--ink)}
+.week i{display:block;height:6px;border-radius:6px;background:#fff;margin-top:8px;overflow:hidden}
+.week i::before{content:"";display:block;height:100%;width:var(--w);background:var(--cobalt)}
+.shoptools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:center;margin-bottom:26px}
+.shoptools .seg{min-width:330px}
+.addbar{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:10px;max-width:640px}
+.planned{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+.pm{display:flex;align-items:center;background:var(--t);border-radius:12px;font-weight:600;font-size:15px}
+.pm>button:first-child{border:0;background:none;display:flex;gap:9px;align-items:center;padding:7px 0 7px 9px;font-weight:600}
+.pm .dish{width:34px;height:34px}
+.pm .x:hover{background:none}
+.aisles{columns:270px;column-gap:28px}
+.aisle{break-inside:avoid;margin-bottom:28px}
+.aisle h2{font-size:19px;padding-bottom:8px;border-bottom:3px solid var(--ink)}
+.it{display:flex;width:100%;align-items:center;gap:12px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:9px 4px;min-height:48px}
+button.it:hover{background:var(--rail)}
+.it .tick{width:24px;height:24px;border:2px solid var(--ink2);border-radius:7px;flex:none;display:grid;place-items:center}
+.it .tick svg{width:14px;opacity:0}
+.it[aria-pressed=true] .tick{background:var(--basil);border-color:var(--basil)}
+.it[aria-pressed=true] .tick svg{opacity:1}
+.it[aria-pressed=true] .nm{text-decoration:line-through;color:var(--ink2)}
+.it .nm{flex:1;min-width:0;font-weight:500;overflow-wrap:anywhere}
+.it small{display:block;color:var(--ink2);font-weight:400;font-size:13px}
+.it.need{background:#FFF4CF}
+.it select{border:1.5px solid var(--line);border-radius:8px;padding:6px;max-width:122px;font-size:14px;background:#fff}
+.bulk{max-width:640px;display:grid;gap:12px;margin-top:34px;border-top:2px solid var(--line);padding-top:26px}
+.bulk h2{font-size:23px}.bulk .btn{justify-self:start}
 
-  /* ---- add-new ---- */
-  details{border-top:1px solid var(--line);padding-top:16px;margin-top:6px}
-  summary{cursor:pointer;font-size:14px;color:var(--ink2);list-style:none}
-  summary::-webkit-details-marker{display:none}
-  summary::before{content:"+ ";color:var(--beet)}
-  details[open] summary::before{content:"– "}
-
-  /* ---- month ---- */
-  .mrow{
-    display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;
-    background:none;border:0;border-bottom:1px solid var(--line);padding:15px 0;
-    transition:opacity .15s;
-  }
-  .mrow:hover{opacity:.72}
-  .mrow:focus-visible{outline:2px solid var(--beet);outline-offset:2px}
-  .mtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-  .mlabel{font-family:var(--serif);font-size:19px}
-  .mrow.now .mlabel::after{content:" · this week";font-family:var(--sans);font-size:13px;color:var(--beet)}
-  .mcount{font-size:14px;color:var(--ink2);flex:none}
-  .bar{display:block;height:7px;background:var(--line);border-radius:100px;margin-top:10px;overflow:hidden}
-  .bar i{display:block;height:100%;background:var(--beet);border-radius:100px}
-  .bar i.done{background:var(--leaf)}
-
-  /* ---- list manager ---- */
-  .field{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-  input[type=text],select,textarea{
-    font:inherit;color:var(--ink);background:var(--card);
-    border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 12px;
-    transition:border-color .15s;
-  }
-  input[type=text]{flex:1;min-width:150px}
-  textarea{width:100%;min-height:110px;resize:vertical;line-height:1.5}
-  input:focus,select:focus,textarea:focus{outline:2px solid var(--beet);outline-offset:1px;border-color:var(--beet)}
-  .btn{
-    font:inherit;font-weight:700;background:var(--beet);color:#fff;border:1px solid var(--beet);
-    border-radius:var(--radius-sm);padding:10px 17px;cursor:pointer;transition:background .15s,transform .1s;
-  }
-  .btn:hover{background:var(--beet-deep);border-color:var(--beet-deep)}
-  .btn:active{transform:scale(.98)}
-  .btn.ghost{background:none;color:var(--ink);border-color:var(--line);font-weight:400}
-  .btn.ghost:hover{border-color:var(--ink2);background:none}
-  .btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-  .hint{font-size:13px;color:var(--ink2);margin:0 0 18px}
-  .item{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-  .item .iname{flex:1;min-width:120px}
-  .item select{padding:7px 9px;font-size:14px}
-  .del{border:0;background:none;color:var(--ink2);cursor:pointer;font-size:18px;line-height:1;padding:4px 6px;border-radius:4px;transition:color .15s}
-  .del:hover{color:var(--beet)}
-  h3.sec{font-family:var(--serif);font-size:21px;font-weight:400;margin:30px 0 10px}
-  .empty{border:1px dashed var(--line);border-radius:var(--radius);padding:28px 20px;text-align:center}
-  .empty p{margin:0 0 14px;color:var(--ink2)}
-
-  .how{margin-top:10px;border-top:1px solid var(--line);padding-top:4px}
-  .how summary{cursor:pointer;padding:9px 0;font-weight:700;font-size:15px;color:var(--leaf)}
-  .how summary:focus-visible{outline:2px solid var(--beet);outline-offset:2px}
-  .how-cup{margin:2px 0 8px;font-size:14px;color:var(--ink2)}
-  .how ol{margin:0 0 6px;padding-left:22px}
-  .how li{margin-bottom:7px}
-  /* ---- recipes ---- */
-  .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:22px}
-  .rcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-  .rlink{display:block;color:inherit;text-decoration:none}
-  .rthumb{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--line)}
-  .rthumb-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--ink2)}
-  .rthumb-fallback svg{width:26px;height:26px}
-  .rhost{font-size:12px}
-  .rtitle{display:block;font-size:14px;padding:10px 12px 12px;line-height:1.35}
-  .rdel{
-    position:absolute;top:7px;right:7px;width:26px;height:26px;border-radius:50%;
-    border:0;background:rgba(27,33,23,.55);color:#fff;cursor:pointer;font-size:16px;line-height:1;
-    display:grid;place-items:center;transition:background .15s;
-  }
-  .rdel:hover{background:var(--beet)}
-
-  /* ---- meals ---- */
-  .meal{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px}
-  .meal.ready{border-color:var(--leaf)}
-  .meal-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-  .meal-name{font-family:var(--serif);font-size:17px}
-  .meal-ings{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-  .ing{font-size:12px;padding:3px 9px;border-radius:100px;background:var(--line);color:var(--ink2)}
-  .ing.has{background:rgba(76,107,54,.16);color:var(--leaf)}
-  .ing.miss{background:rgba(138,40,70,.1);color:var(--beet)}
-  .meal-status{font-size:12px;margin:8px 0 0;color:var(--ink2)}
-  .meal-status.ready{color:var(--leaf)}
-  .ipicks{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
-  .ipick{
-    border:1px solid var(--line);background:var(--card);border-radius:100px;padding:6px 13px;
-    font:inherit;font-size:13px;color:var(--ink);cursor:pointer;transition:border-color .15s,color .15s,background .15s;
-  }
-  .ipick:hover{border-color:var(--beet);color:var(--beet)}
-  .ipick.on{background:var(--beet);border-color:var(--beet);color:#fff}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-
-  /* ---- wider screens: frame the column as a floating card instead of
-     a mobile layout stranded in a sea of blank space ---- */
-  @media (min-width:760px){
-    body{background:var(--paper-deep)}
-    .wrap{
-      max-width:700px;margin:44px auto;background:var(--card);
-      border-radius:20px;padding:0 40px 56px;
-      box-shadow:0 30px 60px -30px rgba(27,33,23,.35);
-    }
-    .masthead{background:var(--card);border-radius:20px 20px 0 0}
-    .tabs{background:var(--card)}
-  }
+@media (max-width:1080px){.cook{grid-template-columns:270px minmax(0,1fr)}.main,.shop{padding-inline:24px}.shoptools{grid-template-columns:1fr}.shoptools .seg{min-width:0;max-width:640px}}
+@media (max-width:820px){
+  .top{flex-wrap:wrap;height:auto;padding:10px 16px 0;gap:8px 12px}
+  .mark{font-size:18px}.acc{font-size:13px;gap:8px}.saved{display:none}.spacesel{max-width:94px;padding:7px}.signin-btn{padding:7px 10px}
+  .tabs{order:3;width:100%}.tab{flex:1;justify-content:center;height:46px}
+  .cook{display:block}
+  .main{padding:20px 16px 60px}
+  .rail{position:static;height:auto;padding:18px 16px;gap:20px;overflow:visible}
+  .rail:not(.open) .more{display:none}
+  .pmenu{display:block}
+  .lead{align-items:flex-start;flex-direction:column;gap:14px;margin-bottom:20px;min-height:0}
+  .grid,.lgrid{grid-template-columns:1fr 1fr;gap:22px 12px}
+  .tile{border-radius:14px;padding:12% 8% 7%}.meal b{font-size:17px}
+  .flag{left:7px;top:7px;font-size:12px;padding:4px 7px}.flag.plan{right:7px}
+  .linkform,.two{grid-template-columns:1fr}
+  dialog,dialog.small{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;margin:0;border-radius:0}
+  dialog.small{height:auto;margin-top:auto;border-radius:22px 22px 0 0}
+  .rec{display:block;height:100dvh;overflow:auto}
+  .rec-art{padding:22px 20px;gap:16px;overflow:visible}.rec-art .dish{max-width:190px}
+  .rec-body{padding:22px 20px 40px;overflow:visible}.rec-head h2{font-size:28px}
+  .form{padding:24px 20px 34px;max-height:92dvh}
+  .shop{padding:16px 16px 60px}
+  .weeks{grid-template-columns:40px 1fr 40px;margin-bottom:18px}.week{display:none}.week[aria-pressed=true]{display:block}
+  .addbar{grid-template-columns:1fr auto}.addbar select{grid-row:2;grid-column:1/-1}
+  .aisles{columns:auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-
-<div class="wrap">
-  <div class="masthead">
-    <div class="mark">Shopping <span>rhythm</span></div>
-    <div class="mast-right">
-      <select id="spacesel" class="spacesel"></select>
-      <div class="saved" id="saved">Saved</div>
-      <div id="account"></div>
-    </div>
-  </div>
+</head>
+<body>
+<header class="top">
+  <div class="mark">Shopping rhythm</div>
   <div class="tabs" role="tablist">
-    <button class="tab" role="tab" data-tab="home">Home</button>
-    <button class="tab" role="tab" data-tab="week">This week</button>
-    <button class="tab" role="tab" data-tab="month">The month</button>
-    <button class="tab" role="tab" data-tab="list">My list</button>
-    <button class="tab" role="tab" data-tab="recipes">Recipes</button>
+    <button class="tab" role="tab" data-tab="cook">Cook</button>
+    <button class="tab" role="tab" data-tab="shop">Shop <i id="left" hidden></i></button>
   </div>
-  <main id="view"></main>
-</div>
-
+  <div class="acc">
+    <span class="saved" id="saved" role="status">Saved</span>
+    <select id="spacesel" class="spacesel" aria-label="Which list"></select>
+    <div id="account"></div>
+  </div>
+</header>
+<main id="view"></main>
+<dialog id="dlg" aria-label="Recipe"></dialog>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInAnonymously, signOut, onAuthStateChanged }
@@ -270,7 +227,6 @@ const db = getFirestore(fbApp);
 const provider = new GoogleAuthProvider();
 
 let cloudUser = null, unsubSnapshot = null, lastCloudPayload = null;
-let draftMealIngredients = new Set();
 
 /* ---------- spaces ----------
    "Personal" is your own private list (users/{uid}). A "shared list" is a
@@ -315,7 +271,7 @@ function checkJoinLink(){
   history.replaceState(null, "", location.pathname);
 }
 function enterSpace(){
-  state = {items:[], checks:{}, recipes:[], meals:[], tab:state.tab, offset:0, seedVersion:0, mealSeedVersion:0};
+  state = blank(state.tab);
   load().then(() => { startSync(); render(); renderSpaceSwitcher(); });
 }
 function switchSpace(next){
@@ -365,143 +321,141 @@ function renderSpaceSwitcher(){
 const AISLES = ["Produce","Bakery","Dairy & eggs","Chilled & deli","Meat & fish","Dry & tinned","Frozen","Drinks","Household","Other"];
 const KEY = "shopping-rhythm-v1";
 const DAY = 86400000;
-const TICK = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 6.4 4.6 9 10 3.2" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const BASKET = '<svg viewBox="0 0 96 80" width="68" height="57" fill="none" aria-hidden="true">' +
-  '<path d="M14 34h68l-7 38a6 6 0 0 1-6 5H27a6 6 0 0 1-6-5L14 34Z" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/>' +
-  '<path d="M14 34 24 12M82 34 72 12" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>' +
-  '<path d="M8 34h80" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>' +
-  '<circle cx="40" cy="29" r="7.5" fill="var(--beet)"/>' +
-  '<path d="M57 29c0-7.5 5-12 12-12-1 7.5-4.5 12-12 12Z" fill="var(--leaf)"/>' +
-  '</svg>';
-
-/* Seeds are added incrementally by version, so re-adding this file later
-   only tops up new items rather than duplicating what's already there. */
+const LIBRARY = {
+  "Shakshuka (eggs in tomato sauce)": {"min":25,"level":2,"base":"Bread","protein":"Eggs","art":"pan sauce egg@-26,-18 egg@26,-14 egg@0,28 peppers@-38,24 greens@36,26","ing":["Eggs","Tomatoes","Onions","Peppers","Bread"],"cupboard":"oil, 2 garlic cloves, 1 tsp cumin, 1 tsp paprika, salt","steps":["Fry 1 sliced onion and 1 sliced pepper in oil for 8 minutes, until soft.","Add the chopped garlic, cumin and paprika. Stir for 1 minute.","Add 5 or 6 chopped tomatoes (or 1 tin) and a pinch of salt. Simmer 8 minutes, until thick.","Make 4 dips and crack an egg into each. Cover and cook 5 to 6 minutes, until the whites are set.","Eat from the pan with bread."]},
+  "Garlic yoghurt chicken with bread": {"min":25,"level":1,"base":"Bread","protein":"Chicken","art":"plate flat chicken@-14,-8 chicken@16,14 tomato@28,-24 yoghurt@-24,28 greens@4,-36","ing":["Chicken breast","Natural yoghurt","Tomatoes","Lemons","Bread"],"cupboard":"oil, 2 garlic cloves, 1 tsp paprika, 1 tsp cumin, salt","steps":["Cut 2 chicken breasts into strips. Mix with 2 tbsp yoghurt, 1 crushed garlic clove, the paprika, cumin, salt and half a lemon's juice.","Leave 10 minutes while you chop the tomatoes.","Fry in a hot oiled pan for 8 to 10 minutes, turning, until there is no pink in the middle.","Stir 1 crushed garlic clove and a pinch of salt into 4 tbsp yoghurt for the sauce.","Pile chicken, tomatoes and sauce onto the bread."]},
+  "One-tray paprika chicken and rice": {"min":60,"level":2,"base":"Rice","protein":"Chicken","art":"tray rice@-34,0 rice@34,4 chicken@-34,-12 chicken@34,-10 chicken@0,18 peppers@0,-34 onion@-50,34","hands":10,"ing":["Chicken thighs","Rice","Onions","Peppers"],"cupboard":"oil, 2 garlic cloves, 2 tsp paprika, 1 tsp cumin, salt, stock cube if you have one","steps":["Heat the oven to 200°C (180°C fan).","In a deep oven dish, mix 200 g rinsed rice, 1 sliced onion, 1 sliced pepper, the garlic and 1 tsp paprika.","Pour over 450 ml boiling water with the stock cube. Rub 4 thighs with oil, salt, cumin and the rest of the paprika, and lay them on top.","Cover tightly with foil and bake 40 minutes.","Take the foil off and bake 10 more minutes. The rice should be soft and the chicken juices clear, with no pink."]},
+  "Steak and pepper stir-fry with rice": {"min":20,"level":2,"base":"Rice","protein":"Beef","art":"bowl rice@-24,6 steak@24,-14 peppers@20,26 peppers@-6,-38 onion@42,10","ing":["Beef steak","Peppers","Onions","Rice"],"cupboard":"oil, 2 garlic cloves, 3 tbsp soy sauce, 1 tbsp honey","steps":["Put 150 g rice on to cook. Slice 1 large steak into thin strips, across the grain.","Get the pan very hot with a little oil. Sear the strips 1 to 2 minutes, then take them out.","Fry 1 sliced onion and 2 sliced peppers for 4 minutes, so they keep some bite.","Add the garlic, soy sauce, honey and a splash of water. Bubble for 1 minute.","Put the steak back for 30 seconds and serve on the rice."]},
+  "Steak with crispy garlic potatoes": {"min":35,"level":3,"base":"Potatoes","protein":"Beef","art":"plate steak@-20,-8,1.25 potato@30,-18 potato@26,24 tomato@-20,40 greens@-46,22","ing":["Beef steak","Potatoes","Tomatoes"],"cupboard":"oil, 2 garlic cloves, salt, pepper","steps":["Take 2 steaks out of the fridge. Cut 500 g potatoes into 2 cm cubes and boil 8 minutes, then drain well.","Fry the potatoes in oil for 12 to 15 minutes, until golden. Add the chopped garlic for the last minute.","Dry the steaks, then rub with oil, salt and pepper. Get a second pan very hot.","For a 2 cm steak: about 2 minutes a side for medium-rare, 3 for medium, 4 or more for well done.","Rest the steaks 5 minutes. Fry halved tomatoes in the steak pan while you wait."]},
+  "Keema (spiced mince) with rice": {"min":30,"level":2,"base":"Rice","protein":"Beef","art":"bowl rice@-26,0 mince@26,-10 peas@22,28 yoghurt@4,-36,.7 greens@40,-34","ing":["Minced beef","Onions","Tomatoes","Frozen vegetables","Natural yoghurt","Rice"],"cupboard":"oil, 3 garlic cloves, 2 tsp cumin, 1 tsp paprika, salt","steps":["Put 150 g rice on to cook. Fry 1 chopped onion in oil for 6 minutes.","Add 400 g mince. Break it up and fry until browned all over, about 6 minutes.","Add the garlic, cumin, paprika and salt. Stir for 1 minute.","Add 3 chopped tomatoes and a small glass of water. Simmer 10 minutes.","Stir in 2 handfuls of frozen vegetables for 4 minutes. Serve on rice with a spoon of yoghurt."]},
+  "Sticky beef rice bowl": {"min":20,"level":1,"base":"Rice","protein":"Beef","art":"bowl rice@-24,14 mince@28,8 egg@-6,-26 peppers@34,-28","ing":["Minced beef","Peppers","Eggs","Rice"],"cupboard":"oil, 2 garlic cloves, 3 tbsp soy sauce, 1 tbsp honey","steps":["Put 150 g rice on to cook.","Fry 400 g mince on high heat for 8 minutes, until browned and a bit crispy.","Add 1 chopped pepper and the garlic for 2 minutes.","Add the soy sauce and honey. Cook 2 minutes, until sticky.","Serve on the rice with a fried egg on top."]},
+  "Salmon egg fried rice": {"min":15,"level":2,"base":"Rice","protein":"Salmon","art":"pan rice@-22,-14 rice@20,18 peas@-26,28 salmon@22,-20,.8 egg@-4,4,.7","ing":["Salmon fillets","Rice","Eggs","Frozen vegetables"],"cupboard":"oil, 1 garlic clove, 2 tbsp soy sauce","steps":["Best with cold cooked rice. Cool it and put it in the fridge within 1 hour of cooking, and use it within 24 hours.","Fry 2 salmon fillets 4 minutes a side, flake them and set aside.","In the same pan, fry 2 handfuls of frozen vegetables and the garlic for 3 minutes.","Push to one side, scramble 2 eggs in the space, then add 2 bowls of cold rice.","Fry on high heat until the rice is steaming hot all the way through. Stir in the soy sauce and salmon."]},
+  "One-tray lemon salmon and potatoes": {"min":45,"level":2,"base":"Potatoes","protein":"Salmon","art":"tray salmon@-22,-16 salmon@-18,24 potato@36,-20 potato@38,22 lemon@6,0 lemon@-54,2","hands":10,"ing":["Salmon fillets","Potatoes","Lemons","Natural yoghurt"],"cupboard":"oil, 1 garlic clove, 1 tsp paprika, salt, pepper","steps":["Heat the oven to 200°C (180°C fan). Cut 500 g potatoes into 2 cm cubes and toss with oil, salt and paprika.","Roast 28 minutes, turning once.","Push them aside and add 2 salmon fillets with oil, salt, pepper and lemon slices on top.","Roast 12 to 15 minutes more, until the salmon flakes easily.","Mix 4 tbsp yoghurt with the crushed garlic and a squeeze of lemon. Spoon over."]},
+  "Honey soy salmon rice bowl": {"min":20,"level":1,"base":"Rice","protein":"Salmon","art":"bowl rice@-22,16 salmon@14,-16,1.1 peas@32,26 greens@-34,-24","ing":["Salmon fillets","Rice","Frozen vegetables"],"cupboard":"oil, 1 garlic clove, 3 tbsp soy sauce, 1 tbsp honey","steps":["Put 150 g rice on to cook. Mix the soy sauce, honey and crushed garlic.","Fry 2 salmon fillets in a little oil, skin side down, for 5 minutes. Turn and cook 2 minutes.","Turn the heat down, pour in the sauce and spoon it over the salmon for 1 minute, until shiny.","Boil or microwave 2 handfuls of frozen vegetables.","Serve on the rice with the sauce from the pan."]},
+  "Lentils with onion": {"min":40,"level":1,"base":"Veg","protein":"Chicken","art":"bowl lentils onion@-20,-16 onion@24,-8 chicken@4,26 greens@-34,26","hands":15,"ing":["Lentils","Onion","Bread","Chicken"],"cupboard":"oil, 2 garlic cloves, 1 tsp cumin, salt","steps":["Fry 2 sliced onions in oil for 12 minutes, until soft and brown. Take half out for the top.","Add 2 chicken thighs or 1 breast, cut small, with the garlic, cumin and salt. Fry 5 minutes.","Add 200 g rinsed lentils and 700 ml water. Simmer 20 to 25 minutes, until soft.","Check there is no pink in the chicken. Top with the fried onions and eat with bread."]},
+  "Rice with vegetables and chicken": {"min":25,"level":1,"base":"Rice","protein":"Chicken","art":"plate rice@-24,-4 chicken@26,-18 peas@20,26 peas@-14,34","ing":["Rice","Frozen vegetables","Chicken"],"cupboard":"oil, 1 garlic clove, 1 tsp paprika, salt","steps":["Put 150 g rice on to cook.","Cut 2 chicken breasts into cubes. Toss with oil, paprika and salt.","Fry 8 to 10 minutes, turning, until there is no pink in the middle.","Add the garlic and 3 handfuls of frozen vegetables for 4 minutes. Serve with the rice."]},
+  "Pasta with meatballs": {"min":35,"level":2,"base":"Pasta","protein":"Beef","art":"bowl pasta sauce@4,4,.55 meatball@-18,-10 meatball@18,-14 meatball@2,20 greens@30,22","ing":["Pasta","Minced beef"],"cupboard":"oil, 2 garlic cloves, 1 tin of chopped tomatoes, salt, pepper","steps":["Mix 400 g mince with salt, pepper and 1 crushed garlic clove. Roll into 14 small balls.","Fry in oil for 8 minutes, turning, until browned.","Add the other garlic clove and the tinned tomatoes. Simmer 12 minutes, until there is no pink inside.","Boil 200 g pasta meanwhile. Drain and stir into the sauce."]},
+  "Pasta with tuna": {"min":15,"level":1,"base":"Pasta","protein":"Tuna","art":"plate pasta tuna@-16,-8 tuna@18,12 lemon@34,-28,.8 greens@-24,28","ing":["Pasta","Tuna"],"cupboard":"olive oil, 1 garlic clove, pepper, lemon if you have one","steps":["Boil 200 g pasta. Save a cup of the water before you drain it.","Warm 3 tbsp olive oil with the sliced garlic for 1 minute. Don't let it brown.","Add 2 drained tins of tuna and the pasta, with a splash of the water.","Finish with pepper and a squeeze of lemon."]},
+  "Beef burgers": {"min":20,"level":1,"base":"Bread","protein":"Beef","art":"board burger@-2,0,1.2","ing":["Minced beef","Burger buns"],"cupboard":"oil, salt, pepper","steps":["Shape 300 g mince into 2 flat patties, a bit wider than the buns.","Salt and pepper the outside just before cooking.","Fry in a hot pan 5 minutes a side, until there is no pink and the juices run clear.","Toast the buns in the same pan for 1 minute and build the burgers."]},
+  "Beef tacos": {"min":20,"level":1,"base":"Wraps","protein":"Beef","art":"board taco@-34,0 taco@34,4","ing":["Minced beef","Taco shells"],"cupboard":"oil, 1 garlic clove, 1 tsp cumin, 1 tsp paprika, salt","steps":["Fry 400 g mince on high heat for 8 minutes, until browned all over.","Add the garlic, cumin, paprika, salt and a splash of water. Cook 3 minutes.","Warm the taco shells in the oven for 3 minutes.","Fill them. Tomato, yoghurt or cheese on top is good if you have it."]},
+  "Tuna sandwich": {"min":5,"level":1,"base":"Bread","protein":"Tuna","art":"board sandwich:tuna@0,0,1.12","ing":["Tuna","Bread","Tomato","Salad"],"cupboard":"olive oil or mayonnaise, pepper","steps":["Drain 1 tin of tuna and mix with 1 tbsp olive oil or mayonnaise and pepper.","Slice the tomato.","Layer the salad, tomato and tuna between the bread."]},
+  "Chicken and yoghurt wraps": {"min":20,"level":1,"base":"Wraps","protein":"Chicken","art":"board wrap:chicken@0,0,1.18","ing":["Chicken breast","Wraps","Natural yoghurt","Salad leaves","Cucumber"],"cupboard":"oil, 1 garlic clove, 1 tsp paprika, salt","steps":["Cut 2 chicken breasts into strips and toss with oil, paprika and salt.","Fry 8 to 10 minutes, turning, until there is no pink in the middle.","Mix 4 tbsp yoghurt with the crushed garlic and a pinch of salt.","Warm 4 wraps for 20 seconds each in a dry pan. Fill with leaves, cucumber, chicken and sauce, then roll."]},
+  "Salmon and cucumber wraps": {"min":15,"level":1,"base":"Wraps","protein":"Salmon","art":"board wrap:salmon@0,0,1.18","ing":["Salmon fillets","Wraps","Cucumber","Natural yoghurt","Lemons"],"cupboard":"oil, salt, pepper","steps":["Fry 2 salmon fillets in a little oil, 5 minutes skin side down and 2 minutes on the other side.","Mix 4 tbsp yoghurt with lemon juice, salt and pepper.","Cut the cucumber into thin sticks. Flake the salmon and leave the skin.","Spread the yoghurt on 4 wraps, add salmon and cucumber, and roll."]},
+  "Kofta wraps with hummus": {"min":25,"level":2,"base":"Wraps","protein":"Beef","art":"board wrap:beef@0,0,1.18","ing":["Minced beef","Wraps","Hummus","Tomatoes","Onions"],"cupboard":"oil, 1 garlic clove, 2 tsp cumin, 1 tsp paprika, salt","steps":["Grate half an onion and squeeze out the water. Mix with 400 g mince, the garlic, cumin, paprika and salt.","Shape into 8 small sausages.","Fry on medium-high heat for 10 minutes, turning, until there is no pink inside.","Spread hummus on 4 warm wraps. Add the kofta, chopped tomato and thin onion slices."]},
+  "Steak fajitas": {"min":20,"level":2,"base":"Wraps","protein":"Beef","art":"pan steak@-20,-14,1.1 peppers@22,-18 peppers@-20,26 onion@24,22","ing":["Beef steak","Wraps","Peppers","Onions","Natural yoghurt"],"cupboard":"oil, 1 garlic clove, 1 tsp cumin, 1 tsp paprika, salt","steps":["Slice 2 steaks into thin strips. Toss with oil, cumin, paprika and salt.","Sear in a very hot pan for 2 minutes, then take the steak out.","Fry 2 sliced peppers and 1 sliced onion for 6 minutes. Add the garlic for the last minute.","Put the steak back for 30 seconds. Serve with warm wraps and yoghurt."]},
+  "Egg and cheese breakfast wrap": {"min":10,"level":1,"base":"Wraps","protein":"Eggs","art":"board wrap:egg@0,0,1.18","ing":["Eggs","Cheese","Wraps","Tomatoes"],"cupboard":"oil or butter, salt, pepper","steps":["Beat 4 eggs with salt and pepper. Chop 1 tomato.","Scramble the eggs gently for 2 minutes, until just set.","Divide between 2 wraps with the tomato and a handful of grated cheese.","Fold into parcels and toast in a dry pan for 1 minute a side."]},
+  "Cheese and tomato toastie": {"min":10,"level":1,"base":"Bread","protein":"No meat","art":"board sandwich:cheese@0,0,1.12","ing":["Bread","Cheese","Tomatoes"],"cupboard":"butter or oil, pepper","steps":["Butter the outside of 4 slices of bread.","Fill with cheese, thin tomato slices and pepper.","Cook in a pan on medium-low heat for 3 to 4 minutes a side, pressing down, until golden."]},
+  "Steak and onion sandwich": {"min":20,"level":2,"base":"Bread","protein":"Beef","art":"board sandwich:steak@0,0,1.12","ing":["Beef steak","Bread","Onions","Salad leaves"],"cupboard":"oil, salt, pepper, mustard if you like it","steps":["Fry 1 sliced onion in oil for 10 minutes, until soft and golden. Take it out.","Get the pan very hot. Salt 2 steaks and cook 2 to 3 minutes a side.","Rest the steaks 5 minutes, then slice thinly across the grain.","Toast the bread in the pan and layer it with leaves, steak and onions."]},
+  "Egg and yoghurt sandwich": {"min":15,"level":1,"base":"Bread","protein":"Eggs","art":"board sandwich:egg@0,0,1.12","ing":["Eggs","Bread","Natural yoghurt","Cucumber"],"cupboard":"salt, pepper, pinch of paprika","steps":["Boil 4 eggs for 9 minutes. Cool them in cold water and peel.","Mash with 2 tbsp yoghurt, salt, pepper and paprika.","Pile onto bread with thin cucumber slices."]},
+  "Tomato and cheese bread pizzas": {"min":15,"level":1,"base":"Bread","protein":"No meat","art":"tray toast@-34,-2,1.1 toast@34,2,1.1 tomato@-36,-2,.7 tomato@36,8,.7 cheese@-26,12,.7 cheese@28,-14,.7 greens@-44,-18,.6","ing":["Bread","Cheese","Tomatoes"],"cupboard":"oil, 1 garlic clove, salt","steps":["Heat the grill to high. Toast 4 slices of bread lightly.","Rub each slice with the cut garlic and a little oil.","Top with thin tomato slices, a pinch of salt and grated cheese.","Grill 3 to 4 minutes, until bubbling. Stay close, it burns fast."]},
+  "Hummus toast with a fried egg": {"min":10,"level":1,"base":"Bread","protein":"Eggs","art":"plate toast@-20,-6,1.2 hummus@-20,-4,.8 egg@-18,-4 toast@30,20,1.1 hummus@30,22,.7 tomato@32,20,.6 greens@20,-36","ing":["Bread","Hummus","Eggs","Tomatoes"],"cupboard":"oil, salt, pinch of paprika","steps":["Toast 2 to 4 slices of bread.","Fry 2 eggs in oil for 3 minutes, until the whites are set.","Spread the toast thickly with hummus. Add sliced tomato and the eggs.","Finish with salt and paprika."]},
+  "Warm beef on hummus with bread": {"min":20,"level":1,"base":"Bread","protein":"Beef","art":"plate hummus@0,0,2 mince@0,-2,1.1 greens@-30,22 tomato@32,20,.7 lemon@30,-28,.7","ing":["Minced beef","Hummus","Bread","Lemons"],"cupboard":"oil, 1 garlic clove, 1 tsp cumin, salt","steps":["Fry 300 g mince on high heat for 8 minutes, until browned and crispy.","Add the garlic, cumin and salt for 1 minute.","Spread a tub of hummus over a plate with a dip in the middle.","Spoon the hot beef into the dip, squeeze lemon over and scoop it up with bread."]},
+  "Garlic yoghurt eggs": {"min":15,"level":2,"base":"Yoghurt","protein":"Eggs","art":"bowl yoghurt@0,0,2.1 egg@-16,-10 egg@20,14 drizzle greens@26,-26","ing":["Eggs","Natural yoghurt","Bread"],"cupboard":"1 garlic clove, 2 tbsp butter or oil, 1 tsp paprika, salt","steps":["Mix 250 g yoghurt with the crushed garlic and salt. Spread in 2 bowls and leave out of the fridge.","Poach 4 eggs in barely simmering water for 3 to 4 minutes, or fry them.","Melt the butter gently and stir in the paprika for 30 seconds.","Put the eggs on the yoghurt, pour the butter over and dip your bread in."]},
+  "Yoghurt bowl with banana and honey": {"min":5,"level":1,"base":"Yoghurt","protein":"No meat","art":"bowl yoghurt@0,0,2.1 banana@-20,-14 banana@4,-26,.9 oats@24,14 raisins@-16,24 drizzle:honey","ing":["Natural yoghurt","Bananas","Honey","Raisins"],"cupboard":"a handful of oats or nuts if you have them","steps":["Spoon 200 g yoghurt into each bowl.","Slice a banana over each one.","Add a small handful of raisins and 1 tsp honey."]},
+  "Overnight oats with yoghurt": {"min":5,"level":1,"base":"Yoghurt","protein":"No meat","art":"bowl oats@0,0,2 yoghurt@-14,-10 raisins@22,16 banana@20,-20 drizzle:honey","ing":["Oats","Natural yoghurt","Milk","Raisins"],"cupboard":"1 tbsp honey","steps":["The night before, mix 100 g oats, 200 ml milk, 4 tbsp yoghurt, the raisins and honey.","Cover and put it in the fridge overnight.","Stir in the morning. Add a splash of milk if it is thick, and banana if you have one."]},
+  "Tuna and cheese jacket potato": {"min":15,"level":1,"base":"Potatoes","protein":"Tuna","art":"plate jacket@0,2,1.3 cheese@6,-4 greens@-46,30 tomato@44,34,.7","ing":["Potatoes","Tuna","Cheese","Salad leaves"],"cupboard":"butter or oil, pepper","steps":["Prick 2 big potatoes all over with a fork.","Microwave 9 to 11 minutes, turning halfway, until soft in the middle.","Cut a cross in the top and fluff the inside with butter and pepper.","Fill with drained tuna and grated cheese. Serve with leaves."]},
+  "Potato and onion omelette": {"min":35,"level":3,"base":"Potatoes","protein":"Eggs","art":"pan omelette potato@-20,-12,.7 potato@20,16,.7 onion@20,-22 greens@-22,26","ing":["Eggs","Potatoes","Onions"],"cupboard":"oil, salt, pepper","steps":["Slice 400 g potatoes and 1 onion thinly. Fry gently in plenty of oil for 15 minutes, until soft.","Drain off the oil. Mix the potatoes and onion with 5 beaten eggs, salt and pepper.","Cook in a small pan on low heat for 6 minutes, until nearly set.","Put a plate on top, flip it over, slide it back in and cook 3 more minutes."]},
+  "Roast chicken and vegetable tray": {"min":50,"level":1,"base":"Veg","protein":"Chicken","art":"tray chicken@-36,-16,1.1 chicken@20,22,1.1 peppers@24,-24 potato@-24,26 onion@52,0 lemon@-4,-2,.8 greens@-58,28","hands":10,"ing":["Chicken thighs","Potatoes","Peppers","Onions","Lemons"],"cupboard":"oil, 3 garlic cloves, 1 tsp paprika, salt, pepper","steps":["Heat the oven to 200°C (180°C fan).","Cut 400 g potatoes into 2 cm cubes, and the peppers and onions into big chunks.","Toss everything with 4 thighs, oil, garlic, paprika, salt and pepper on a big tray. Put the chicken on top.","Roast 40 minutes, until the potatoes are golden and the chicken juices run clear. Squeeze lemon over."]},
+  "Lentil soup with bread": {"min":35,"level":1,"base":"Veg","protein":"No meat","art":"bowl lentils lemon@-20,-22 toast@32,26,.9 greens@-26,24","hands":10,"ing":["Lentils","Onions","Tomatoes","Lemons","Bread"],"cupboard":"oil, 2 garlic cloves, 2 tsp cumin, salt","steps":["Fry 1 chopped onion in oil for 6 minutes. Add the garlic and cumin for 1 minute.","Add 200 g rinsed lentils, 2 chopped tomatoes and 1 litre of water.","Simmer 20 to 25 minutes, until very soft. Mash or blend it a little and add salt.","Squeeze in lemon and eat with bread."]},
+  "Salmon with garlicky veg": {"min":15,"level":1,"base":"Veg","protein":"Salmon","art":"plate salmon@-22,-6,1.25 peas@28,-20 peas@24,20 lemon@-18,38,.8 tomato@46,2,.6","ing":["Salmon fillets","Frozen vegetables","Tomatoes","Lemons"],"cupboard":"oil, 2 garlic cloves, salt, pepper","steps":["Fry 2 salmon fillets, 5 minutes skin side down and 2 minutes on the other side. Take them out.","In the same pan, fry 4 handfuls of frozen vegetables for 5 minutes.","Add the garlic and 2 chopped tomatoes for 2 minutes. Salt and pepper.","Put the salmon on top and squeeze lemon over."]},
+  "Steak salad with yoghurt dressing": {"min":15,"level":2,"base":"Veg","protein":"Beef","art":"plate greens@-30,-24 greens@28,-30 greens@-34,22 greens@30,28 steak@0,2,1.2 tomato@-36,-2,.7 cucumber@36,-2 cucumber@4,40","ing":["Beef steak","Salad leaves","Tomatoes","Cucumber","Natural yoghurt"],"cupboard":"olive oil, 1 garlic clove, salt, pepper","steps":["Salt 2 steaks and fry in a very hot pan, 2 to 3 minutes a side. Rest 5 minutes.","Mix 3 tbsp yoghurt with 1 tbsp olive oil, a little garlic, salt and pepper.","Put the leaves, chopped tomato and cucumber on 2 plates.","Slice the steak thinly, lay it on top and spoon the dressing over."]},
+  "Stuffed peppers with beef and cheese": {"min":50,"level":2,"base":"Veg","protein":"Beef","art":"tray stuffed@-38,-4 stuffed@4,6 stuffed@46,-4","hands":20,"ing":["Peppers","Minced beef","Cheese","Onions","Tomatoes"],"cupboard":"oil, 1 garlic clove, 1 tsp cumin, salt","steps":["Heat the oven to 200°C (180°C fan). Halve 3 peppers and roast 10 minutes.","Fry 1 chopped onion and 300 g mince for 8 minutes, until browned.","Add the garlic, cumin, salt and 2 chopped tomatoes. Cook 5 minutes, until thick.","Fill the peppers, top with cheese and bake 15 minutes."]},
+  "Salmon pasta with lemon yoghurt": {"min":20,"level":2,"base":"Pasta","protein":"Salmon","art":"bowl pasta salmon@-14,-8 salmon@22,16,.8 lemon@30,-26,.7 greens@-26,28 peas@4,34,.6","ing":["Salmon fillets","Pasta","Natural yoghurt","Lemons","Frozen vegetables"],"cupboard":"oil, 1 garlic clove, salt, pepper","steps":["Boil 200 g pasta. Add 2 handfuls of frozen vegetables for the last 4 minutes. Save a cup of the water.","Fry 2 salmon fillets, 5 minutes skin side down and 2 minutes on the other side, then flake them.","Mix 5 tbsp yoghurt with the garlic, lemon juice, salt and pepper.","Drain the pasta. Off the heat, stir in the yoghurt, a splash of the water and the salmon."]}
+};
+/* ---------- plate drawings ----------
+   Every meal is drawn from a short recipe of shapes, e.g.
+   "bowl rice@-22,16 salmon@14,-16,1.1": a dish, then food at x,y and scale. */
+const F = {
+  scatter(n, r, seed, fn){
+    let s = seed, out = "";
+    const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let k = 0; k < n; k++){ const a = rnd()*6.283, d = Math.sqrt(rnd())*r; out += fn(a, d, rnd, +(Math.cos(a)*d).toFixed(1), +(Math.sin(a)*d).toFixed(1)); }
+    return out;
+  },
+  blob(r, fill, extra){ return '<path d="M0 ' + -r + 'C' + r*.8 + ' ' + -r*1.05 + ' ' + r*1.15 + ' ' + -r*.3 + ' ' + r + ' ' + r*.2 + 'C' + r*.85 + ' ' + r*.95 + ' ' + r*.2 + ' ' + r*1.05 + ' ' + -r*.3 + ' ' + r*.95 + 'C' + -r*1.05 + ' ' + r*.8 + ' ' + -r*1.1 + ' ' + r*.1 + ' ' + -r*.95 + ' ' + -r*.3 + 'C' + -r*.8 + ' ' + -r*.9 + ' ' + -r*.4 + ' ' + -r*.95 + ' 0 ' + -r + 'Z" fill="' + fill + '"' + (extra||'') + '/>'; },
+  dots(n, r, seed, sizes, cols){ return F.scatter(n, r, seed, (a,d,rnd,x,y) => '<circle cx="' + x + '" cy="' + y + '" r="' + (sizes[0] + rnd()*sizes[1]).toFixed(1) + '" fill="' + cols[Math.floor(rnd()*cols.length)] + '"/>'); },
+  sticks(n, r, seed, w, len, cols){ return F.scatter(n, r, seed, (a,d,rnd,x,y) => '<rect x="' + (-len/2) + '" y="' + (-w/2) + '" width="' + len + '" height="' + w + '" rx="' + w/2 + '" fill="' + cols[Math.floor(rnd()*cols.length)] + '" transform="translate(' + x + ' ' + y + ') rotate(' + Math.round(rnd()*180) + ')"/>'); }
+};
+const FILL = { chicken:"#E9A23B", salmon:"#FF8466", beef:"#7B4128", steak:"#7B4128", egg:"#FFC928", tuna:"#E3AE9C", cheese:"#FFB91F" };
+const FOOD = {
+  rice: () => F.blob(38,"#FFFDF4",' stroke="#E6E0C8" stroke-width="1.5"') + F.sticks(46,33,11,2.6,8,["#EFE8CF","#E2D9B8","#F8F3E0"]),
+  salmon: () => '<g transform="rotate(-14)"><rect x="-34" y="-17" width="68" height="34" rx="13" fill="#FF8466"/><path d="M-22-17c8 11 8 23 0 34M-6-17c8 11 8 23 0 34M10-17c8 11 8 23 0 34" fill="none" stroke="#FFC4AE" stroke-width="4"/><path d="M-30 15h58" stroke="#8D98A8" stroke-width="4" stroke-linecap="round"/></g>',
+  steak: () => [-22,-7,8,23].map((x,i) => '<g transform="translate(' + x + ' ' + (i%2*3) + ') rotate(12)"><rect x="-7" y="-25" width="13" height="50" rx="6" fill="#6E3823"/><rect x="-4" y="-19" width="7" height="38" rx="3.5" fill="#D9606A"/></g>').join(""),
+  chicken: () => [[-14,-11,18],[10,-13,-12],[-10,9,-20],[14,9,14]].map(p => '<g transform="translate(' + p[0] + ' ' + p[1] + ') rotate(' + p[2] + ')"><rect x="-15" y="-8" width="30" height="16" rx="8" fill="#E9A23B"/><path d="M-7-5l3 10M1-5l3 10" stroke="#B66C1B" stroke-width="2.6" stroke-linecap="round"/></g>').join(""),
+  mince: () => F.blob(29,"#6B3520") + F.dots(44,28,7,[3,3],["#7B4128","#92512F","#5B2B19"]),
+  meatball: () => '<circle r="16" fill="#7B4128"/><circle cx="-4" cy="-5" r="5" fill="#9A5C38"/>',
+  egg: () => F.blob(23,"#fff",' stroke="#DCE3EA" stroke-width="1.5"') + '<circle cx="1" cy="1" r="10.5" fill="#FFC21F"/><circle cx="-2" cy="-3" r="3" fill="#FFE288"/>',
+  peppers: () => [["#E5432D",-9,-9,20],["#FFB91F",8,-3,-24],["#E5432D",4,11,8],["#3D9A50",-11,8,-50]].map(p => '<path d="M-13 3Q0-13 13 3" fill="none" stroke="' + p[0] + '" stroke-width="7" stroke-linecap="round" transform="translate(' + p[1] + ' ' + p[2] + ') rotate(' + p[3] + ')"/>').join(""),
+  peas: () => F.dots(26,23,5,[4,1.4],["#4CA65B","#6BC074","#3D9A50"]) + F.scatter(9,20,23,(a,d,r,x,y) => '<rect x="' + (x-4) + '" y="' + (y-4) + '" width="8" height="8" rx="2" fill="#FF9838"/>'),
+  potato: () => [[-14,-10,10],[9,-13,-18],[-8,10,30],[15,8,6],[1,-1,-8]].map(p => '<g transform="translate(' + p[0] + ' ' + p[1] + ') rotate(' + p[2] + ')"><rect x="-9" y="-9" width="18" height="18" rx="4" fill="#F6C24A"/><path d="M-6 6h12" stroke="#C98A1E" stroke-width="3" stroke-linecap="round"/></g>').join(""),
+  tomato: () => '<circle r="17" fill="#E5432D"/><circle r="12.5" fill="#FF7A5E"/>' + [0,72,144,216,288].map(a => '<ellipse cx="0" cy="-7" rx="2.6" ry="4" fill="#FFE1A6" transform="rotate(' + a + ')"/>').join(""),
+  cucumber: () => [[-10,-5],[9,2],[-3,13]].map(p => '<g transform="translate(' + p + ')"><circle r="12" fill="#3D9A50"/><circle r="9.5" fill="#D9F2CF"/><circle r="3.5" fill="#B2DFA2"/></g>').join(""),
+  lemon: () => '<circle r="16" fill="#FFC928"/><circle r="12.8" fill="#FFF3B8"/>' + [0,45,90,135].map(a => '<path d="M0-11V11" stroke="#FFC928" stroke-width="2.4" transform="rotate(' + a + ')"/>').join(""),
+  yoghurt: () => F.blob(25,"#fff",' stroke="#DCE3EA" stroke-width="1.5"') + '<path d="M-13 5C-14-10 8-15 12-2 14 9-1 12-3 3" fill="none" stroke="#D5DEE8" stroke-width="3.4" stroke-linecap="round"/>',
+  hummus: () => F.blob(28,"#E8C07F") + '<path d="M-16 5C-17-13 10-18 15-2 17 11-1 15-4 4" fill="none" stroke="#CF9F55" stroke-width="3.6" stroke-linecap="round"/>',
+  greens: () => [[-7,4,-40],[6,-3,28],[3,10,84]].map(p => '<g transform="translate(' + p[0] + ' ' + p[1] + ') rotate(' + p[2] + ')"><path d="M0-15C11-7 10 9 0 15-10 9-11-7 0-15Z" fill="#3D9A50"/><path d="M0-9V12" stroke="#A9DDA4" stroke-width="2" stroke-linecap="round"/></g>').join(""),
+  onion: () => [[-7,-4,14],[9,5,11]].map(p => '<g fill="none" transform="translate(' + p[0] + ' ' + p[1] + ')"><circle r="' + p[2] + '" stroke="#A44C9B" stroke-width="4"/><circle r="' + (p[2]-5) + '" stroke="#E3B4DD" stroke-width="3"/></g>').join(""),
+  toast: () => '<path d="M-25-14C-30-30 30-30 25-14V20Q25 26 19 26H-19Q-25 26-25 20Z" fill="#B9702B"/><path d="M-20-13C-23-24 23-24 20-13V17Q20 21 16 21H-16Q-20 21-20 17Z" fill="#F6CF8B"/>',
+  flat: () => F.blob(62,"#F0CE95",' stroke="#D9A25A" stroke-width="3"') + F.dots(16,50,9,[2,3],["#D9A25A","#C98A3C"]),
+  pasta: () => F.scatter(30,42,31,(a,d,r,x,y) => '<path d="M-14 4Q-4-12 5 0T17-3" fill="none" stroke="' + (r()>.5?"#FFCF5A":"#F2B53A") + '" stroke-width="5.5" stroke-linecap="round" transform="translate(' + x + ' ' + y + ') rotate(' + Math.round(r()*360) + ')"/>'),
+  tuna: () => F.scatter(13,20,17,(a,d,r,x,y) => '<path d="M-9 0L-3-6 8-4 9 4-4 6Z" fill="' + (r()>.5?"#E3AE9C":"#F1CDBF") + '" transform="translate(' + x + ' ' + y + ') rotate(' + Math.round(r()*360) + ')"/>'),
+  cheese: () => F.sticks(24,24,13,4,17,["#FFB91F","#FFD25E","#FFA412"]),
+  banana: () => [[-11,-3],[5,-10],[8,9]].map(p => '<g transform="translate(' + p + ')"><circle r="11" fill="#FFE27A"/><circle r="8.6" fill="#FFF6CF"/><path d="M-3 1h.1M3 1h.1M0-3h.1" stroke="#B98B3B" stroke-width="2.4" stroke-linecap="round"/></g>').join(""),
+  oats: () => F.blob(29,"#E6C791") + F.scatter(34,26,41,(a,d,r,x,y) => '<ellipse cx="' + x + '" cy="' + y + '" rx="4.4" ry="2.8" fill="' + (r()>.5?"#F5E1B6":"#CFA766") + '" transform="rotate(' + Math.round(r()*180) + ' ' + x + ' ' + y + ')"/>'),
+  raisins: () => F.dots(10,18,19,[3.2,1.6],["#4A2440","#66304F"]),
+  sauce: () => '<circle r="66" fill="#D93A22"/>' + F.dots(26,58,3,[3,5],["#EE5B3C","#C22F1A","#F2784F"]),
+  lentils: () => '<circle r="71" fill="#CF7F2B"/>' + F.dots(120,66,29,[3,2.2],["#E79A42","#B96A1C","#F2B263"]),
+  omelette: () => F.blob(62,"#FFCB45",' stroke="#D9921C" stroke-width="4"'),
+  drizzle: c => '<path d="M-44-14C-26-34-18 14 0-8S26-30 44-4" fill="none" stroke="' + (c === "honey" ? "#E39A17" : "#D8501F") + '" stroke-width="5" stroke-linecap="round"/><path d="M-34 26C-18 12-8 40 8 26S30 18 38 30" fill="none" stroke="' + (c === "honey" ? "#E39A17" : "#D8501F") + '" stroke-width="5" stroke-linecap="round"/>',
+  jacket: () => '<ellipse rx="50" ry="35" fill="#9A6330" transform="rotate(-8)"/><path d="M-33 0C-22-24 24-26 34-2 24 22-20 24-33 0Z" fill="#FFF0BE"/>' + F.scatter(8,15,17,(a,d,r,x,y) => '<path d="M-8 0L-2-5 7-3 8 4-4 5Z" fill="#E3AE9C" transform="translate(' + x + ' ' + y + ') rotate(' + Math.round(r()*360) + ')"/>'),
+  stuffed: () => '<path d="M-19-34C-24-50 24-50 19-34 26-10 22 40 0 44-22 40-26-10-19-34Z" fill="#E5432D"/><path d="M-13-28C-13-36 13-36 13-28 17-8 14 32 0 35-14 32-17-8-13-28Z" fill="#7B4128"/><g transform="translate(0 2) scale(.62 .95)">' + F.sticks(24,24,13,4,17,["#FFB91F","#FFD25E","#FFA412"]) + '</g><path d="M0-46v-9" stroke="#3D9A50" stroke-width="7" stroke-linecap="round"/>',
+  burger: () => '<path d="M-46 24H46Q46 44 28 44H-28Q-46 44-46 24Z" fill="#E09A45"/><rect x="-50" y="10" width="100" height="16" rx="8" fill="#6E3823"/><path d="M-48 6H48L34 16 22 6Z" fill="#FFB91F"/><path d="M-52 4Q-42-8-32 3T-10 3 12 3 34 3 52 3" fill="none" stroke="#3D9A50" stroke-width="8" stroke-linecap="round"/><rect x="-46" y="-11" width="92" height="9" rx="4.5" fill="#E5432D"/><path d="M-48-14C-46-56 46-56 48-14Z" fill="#E09A45"/><path d="M-20-36l6-3M2-41h7M20-32l6 3M-4-28l6-2" stroke="#FFF0CF" stroke-width="4" stroke-linecap="round"/>',
+  taco: () => '<g transform="rotate(-10)">' + '<path d="M-32 14C-30-32 30-32 32 14Z" fill="#D9921C"/>' + '<g transform="translate(0 -14)">' + F.scatter(18,17,7,(a,d,r,x,y) => '<circle cx="' + (x*1.4).toFixed(1) + '" cy="' + (y*.45).toFixed(1) + '" r="5" fill="' + (r()>.5?"#7B4128":"#92512F") + '"/>') + '<path d="M-24-3Q-16-15-8-4T8-6 24-2" fill="none" stroke="#4CA65B" stroke-width="7" stroke-linecap="round"/><circle cx="-9" cy="-9" r="5" fill="#E5432D"/><circle cx="13" cy="-9" r="5" fill="#E5432D"/></g><path d="M-36 24C-34-18 34-18 36 24Z" fill="#FFCB45"/><path d="M-14 10h.1M6 4h.1M18 14h.1" stroke="#D9921C" stroke-width="5" stroke-linecap="round"/></g>',
+  wrap: c => [[-27,-4,-16],[30,6,-16]].map((p,i) => '<g transform="translate(' + p[0] + ' ' + p[1] + ') rotate(' + p[2] + ')"><rect x="-20" y="-38" width="40" height="84" rx="18" fill="#F3D7A4"/><path d="M-9 4L10 40M-17 14L0 44" stroke="#DDB273" stroke-width="3" stroke-linecap="round"/><ellipse cx="0" cy="-30" rx="21" ry="17" fill="#E2B878"/><ellipse cx="0" cy="-30" rx="16.5" ry="12.5" fill="#FFF8E6"/><circle cx="-6" cy="-31" r="6.5" fill="' + FILL[c] + '"/><circle cx="5" cy="-35" r="5.5" fill="' + FILL[c] + '"/><path d="M-1-22Q7-20 11-28" stroke="#3D9A50" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-1" cy="-24" r="3.6" fill="#E5432D"/></g>').join(""),
+  sandwich: c => [[-4,-24],[4,28]].map((p,i) => '<g transform="translate(' + p[0] + ' ' + p[1] + ') rotate(' + (i ? 5 : -5) + ')"><rect x="-48" y="8" width="96" height="14" rx="6" fill="#D98F3F"/><rect x="-46" y="10" width="92" height="8" rx="4" fill="#F8DCA6"/><rect x="-50" y="-2" width="100" height="11" rx="5.5" fill="' + FILL[c] + '"/><path d="M-49-5Q-40-13-31-5T-13-5 5-5 23-5 49-5" fill="none" stroke="' + (c === "cheese" ? "#E5432D" : "#4CA65B") + '" stroke-width="6.5" stroke-linecap="round"/><path d="M-46-9C-50-28 50-28 46-9Z" fill="#D98F3F"/><path d="M-40-11C-42-22 42-22 40-11Z" fill="#F8DCA6"/></g>').join("")
+};
+const DISH = {
+  plate: '<circle cx="100" cy="100" r="88" fill="#fff"/><circle cx="100" cy="100" r="86" fill="none" stroke="#2546C4" stroke-width="4.5"/><circle cx="100" cy="100" r="68" fill="#F3F7FC"/>',
+  bowl: '<circle cx="100" cy="100" r="87" fill="#2546C4"/><circle cx="100" cy="100" r="78" fill="#fff"/><circle cx="100" cy="100" r="72" fill="#EDF3FA"/>',
+  pan: '<path d="M152 48L186 14" stroke="#14204A" stroke-width="19" stroke-linecap="round"/><circle cx="96" cy="104" r="83" fill="#14204A"/><circle cx="96" cy="104" r="73" fill="#33426F"/>',
+  tray: '<rect x="8" y="34" width="184" height="132" rx="16" fill="#8FA1B8"/><rect x="17" y="43" width="166" height="114" rx="10" fill="#C6D1DE"/>',
+  board: '<rect x="12" y="26" width="176" height="148" rx="18" fill="#C98A4B"/><path d="M30 62H170M30 100H170M30 138H170" stroke="#B87A3D" stroke-width="3" stroke-linecap="round"/>'
+};
+function drawMeal(art){
+  const parts = (art || "plate greens@-20,-12 tomato@24,-10 potato@0,26").split(" ");
+  const cx = parts[0] === "pan" ? 96 : 100, cy = parts[0] === "pan" ? 104 : 100;
+  return '<svg class="dish" viewBox="0 0 200 200" aria-hidden="true">' + (DISH[parts[0]] || DISH.plate) +
+    parts.slice(1).map(p => {
+      const [what, pos] = p.split("@"), [name, opt] = what.split(":");
+      if (!FOOD[name]) return "";
+      const [x, y, k] = (pos || "0,0").split(",").map(Number);
+      return '<g transform="translate(' + (cx + x) + ' ' + (cy + y) + ')' + (k ? ' scale(' + k + ')' : '') + '">' + FOOD[name](opt) + '</g>';
+    }).join("") + '</svg>';
+}
+/* ---------- starter items and meals ----------
+   Added once each, by version, so nothing you delete comes back. */
 const SEEDS = [
-  { v:1, items:[
-    ["Chicken breast","Meat & fish","weekly"],
-    ["Chicken thighs","Meat & fish","weekly"],
-    ["Minced beef","Meat & fish","weekly"],
-    ["Fish","Meat & fish","weekly"],
-    ["Tuna (tinned)","Dry & tinned","fortnightly"],
-    ["Eggs","Dairy & eggs","weekly"],
-    ["Cheese","Dairy & eggs","weekly"],
-    ["Hummus","Chilled & deli","weekly"],
-    ["Onions","Produce","weekly"],
-    ["Tomatoes","Produce","weekly"],
-    ["Pasta","Dry & tinned","fortnightly"],
-    ["Rice","Dry & tinned","monthly"],
-    ["Lentils","Dry & tinned","monthly"],
-    ["Raisins / sultanas","Dry & tinned","monthly"]
-  ]},
-  { v:2, items:[
-    ["Frozen vegetables","Frozen","fortnightly"],
-    ["Bread","Bakery","weekly"],
-    ["Milk","Dairy & eggs","weekly"],
-    ["Oil","Dry & tinned","monthly"],
-    ["Sugar","Dry & tinned","monthly"]
-  ]},
-  { v:3, items:[
-    ["Salmon fillets","Meat & fish"],
-    ["Beef steak","Meat & fish"],
-    ["Peppers","Produce"],
-    ["Potatoes","Produce"],
-    ["Garlic","Produce"],
-    ["Lemons","Produce"],
-    ["Natural yoghurt","Dairy & eggs"],
-    ["Soy sauce","Dry & tinned"],
-    ["Honey","Dry & tinned"],
-    ["Paprika","Dry & tinned"],
-    ["Cumin","Dry & tinned"]
-  ]}
+  { v:1, items:[["Chicken breast","Meat & fish"],["Chicken thighs","Meat & fish"],["Minced beef","Meat & fish"],["Fish","Meat & fish"],["Tuna (tinned)","Dry & tinned"],["Eggs","Dairy & eggs"],["Cheese","Dairy & eggs"],["Hummus","Chilled & deli"],["Onions","Produce"],["Tomatoes","Produce"],["Pasta","Dry & tinned"],["Rice","Dry & tinned"],["Lentils","Dry & tinned"],["Raisins / sultanas","Dry & tinned"]] },
+  { v:2, items:[["Frozen vegetables","Frozen"],["Bread","Bakery"],["Milk","Dairy & eggs"],["Oil","Dry & tinned"],["Sugar","Dry & tinned"]] },
+  { v:3, items:[["Salmon fillets","Meat & fish"],["Beef steak","Meat & fish"],["Peppers","Produce"],["Potatoes","Produce"],["Garlic","Produce"],["Lemons","Produce"],["Natural yoghurt","Dairy & eggs"],["Soy sauce","Dry & tinned"],["Honey","Dry & tinned"],["Paprika","Dry & tinned"],["Cumin","Dry & tinned"]] },
+  { v:4, items:[["Wraps","Bakery"],["Salad leaves","Produce"],["Cucumber","Produce"],["Bananas","Produce"],["Oats","Dry & tinned"]] }
 ];
-
-/* Same incremental-seeding idea as SEEDS above, but for text recipes. */
+const LIB_NAMES = Object.keys(LIBRARY);
 const MEAL_SEEDS = [
-  { v:1, meals:[
-    ["Lentils with onion", ["Lentils","Onion","Bread","Chicken"]],
-    ["Rice with vegetables and chicken", ["Rice","Frozen vegetables","Chicken"]],
-    ["Pasta with meatballs", ["Pasta","Minced beef"]],
-    ["Pasta with tuna", ["Pasta","Tuna"]],
-    ["Beef burgers", ["Minced beef","Burger buns"]],
-    ["Beef tacos", ["Minced beef","Taco shells"]],
-    ["Tuna sandwich", ["Tuna","Bread","Tomato","Salad"]]
-  ]},
-  /* Third entry = how to make it. Newest shows first on the page. */
-  { v:2, meals:[
-    ["Shakshuka (eggs in tomato sauce)", ["Eggs","Tomatoes","Onions","Peppers","Bread"], {
-      time:"25 min", cupboard:"oil, 2 garlic cloves, 1 tsp cumin, 1 tsp paprika, salt",
-      steps:["Fry 1 sliced onion and 1 sliced pepper in oil for 8 minutes, until soft.",
-        "Add the chopped garlic, cumin and paprika. Stir for 1 minute.",
-        "Add 5 or 6 chopped tomatoes (or 1 tin) and a pinch of salt. Simmer 8 minutes, until thick.",
-        "Make 4 dips and crack an egg into each. Cover and cook 5 to 6 minutes, until the whites are set.",
-        "Eat from the pan with bread."]}],
-    ["Garlic yoghurt chicken with bread", ["Chicken breast","Natural yoghurt","Tomatoes","Lemons","Bread"], {
-      time:"25 min", cupboard:"oil, 2 garlic cloves, 1 tsp paprika, 1 tsp cumin, salt",
-      steps:["Cut 2 chicken breasts into strips. Mix with 2 tbsp yoghurt, 1 crushed garlic clove, the paprika, cumin, salt and half a lemon's juice.",
-        "Leave 10 minutes while you chop the tomatoes.",
-        "Fry in a hot oiled pan for 8 to 10 minutes, turning, until there is no pink in the middle.",
-        "Stir 1 crushed garlic clove and a pinch of salt into 4 tbsp yoghurt for the sauce.",
-        "Pile chicken, tomatoes and sauce onto the bread."]}],
-    ["One-tray paprika chicken and rice", ["Chicken thighs","Rice","Onions","Peppers"], {
-      time:"60 min, 10 of them work", cupboard:"oil, 2 garlic cloves, 2 tsp paprika, 1 tsp cumin, salt, stock cube if you have one",
-      steps:["Heat the oven to 200\u00b0C (180\u00b0C fan).",
-        "In a deep oven dish, mix 200 g rinsed rice, 1 sliced onion, 1 sliced pepper, the garlic and 1 tsp paprika.",
-        "Pour over 450 ml boiling water with the stock cube. Rub 4 thighs with oil, salt, cumin and the rest of the paprika, and lay them on top.",
-        "Cover tightly with foil and bake 40 minutes.",
-        "Take the foil off and bake 10 more minutes. The rice should be soft and the chicken juices clear, with no pink."]}],
-    ["Steak and pepper stir-fry with rice", ["Beef steak","Peppers","Onions","Rice"], {
-      time:"20 min", cupboard:"oil, 2 garlic cloves, 3 tbsp soy sauce, 1 tbsp honey",
-      steps:["Put 150 g rice on to cook. Slice 1 large steak into thin strips, across the grain.",
-        "Get the pan very hot with a little oil. Sear the strips 1 to 2 minutes, then take them out.",
-        "Fry 1 sliced onion and 2 sliced peppers for 4 minutes, so they keep some bite.",
-        "Add the garlic, soy sauce, honey and a splash of water. Bubble for 1 minute.",
-        "Put the steak back for 30 seconds and serve on the rice."]}],
-    ["Steak with crispy garlic potatoes", ["Beef steak","Potatoes","Tomatoes"], {
-      time:"35 min", cupboard:"oil, 2 garlic cloves, salt, pepper",
-      steps:["Take 2 steaks out of the fridge. Cut 500 g potatoes into 2 cm cubes and boil 8 minutes, then drain well.",
-        "Fry the potatoes in oil for 12 to 15 minutes, until golden. Add the chopped garlic for the last minute.",
-        "Dry the steaks, then rub with oil, salt and pepper. Get a second pan very hot.",
-        "For a 2 cm steak: about 2 minutes a side for medium-rare, 3 for medium, 4 or more for well done.",
-        "Rest the steaks 5 minutes. Fry halved tomatoes in the steak pan while you wait."]}],
-    ["Keema (spiced mince) with rice", ["Minced beef","Onions","Tomatoes","Frozen vegetables","Natural yoghurt","Rice"], {
-      time:"30 min", cupboard:"oil, 3 garlic cloves, 2 tsp cumin, 1 tsp paprika, salt",
-      steps:["Put 150 g rice on to cook. Fry 1 chopped onion in oil for 6 minutes.",
-        "Add 400 g mince. Break it up and fry until browned all over, about 6 minutes.",
-        "Add the garlic, cumin, paprika and salt. Stir for 1 minute.",
-        "Add 3 chopped tomatoes and a small glass of water. Simmer 10 minutes.",
-        "Stir in 2 handfuls of frozen vegetables for 4 minutes. Serve on rice with a spoon of yoghurt."]}],
-    ["Sticky beef rice bowl", ["Minced beef","Peppers","Eggs","Rice"], {
-      time:"20 min", cupboard:"oil, 2 garlic cloves, 3 tbsp soy sauce, 1 tbsp honey",
-      steps:["Put 150 g rice on to cook.",
-        "Fry 400 g mince on high heat for 8 minutes, until browned and a bit crispy.",
-        "Add 1 chopped pepper and the garlic for 2 minutes.",
-        "Add the soy sauce and honey. Cook 2 minutes, until sticky.",
-        "Serve on the rice with a fried egg on top."]}],
-    ["Salmon egg fried rice", ["Salmon fillets","Rice","Eggs","Frozen vegetables"], {
-      time:"15 min", cupboard:"oil, 1 garlic clove, 2 tbsp soy sauce",
-      steps:["Best with cold cooked rice. Cool it and put it in the fridge within 1 hour of cooking, and use it within 24 hours.",
-        "Fry 2 salmon fillets 4 minutes a side, flake them and set aside.",
-        "In the same pan, fry 2 handfuls of frozen vegetables and the garlic for 3 minutes.",
-        "Push to one side, scramble 2 eggs in the space, then add 2 bowls of cold rice.",
-        "Fry on high heat until the rice is steaming hot all the way through. Stir in the soy sauce and salmon."]}],
-    ["One-tray lemon salmon and potatoes", ["Salmon fillets","Potatoes","Lemons","Natural yoghurt"], {
-      time:"45 min, 10 of them work", cupboard:"oil, 1 garlic clove, 1 tsp paprika, salt, pepper",
-      steps:["Heat the oven to 200\u00b0C (180\u00b0C fan). Cut 500 g potatoes into 2 cm cubes and toss with oil, salt and paprika.",
-        "Roast 28 minutes, turning once.",
-        "Push them aside and add 2 salmon fillets with oil, salt, pepper and lemon slices on top.",
-        "Roast 12 to 15 minutes more, until the salmon flakes easily.",
-        "Mix 4 tbsp yoghurt with the crushed garlic and a squeeze of lemon. Spoon over."]}],
-    ["Honey soy salmon rice bowl", ["Salmon fillets","Rice","Frozen vegetables"], {
-      time:"20 min", cupboard:"oil, 1 garlic clove, 3 tbsp soy sauce, 1 tbsp honey",
-      steps:["Put 150 g rice on to cook. Mix the soy sauce, honey and crushed garlic.",
-        "Fry 2 salmon fillets in a little oil, skin side down, for 5 minutes. Turn and cook 2 minutes.",
-        "Turn the heat down, pour in the sauce and spoon it over the salmon for 1 minute, until shiny.",
-        "Boil or microwave 2 handfuls of frozen vegetables.",
-        "Serve on the rice with the sauce from the pan."]}]
-  ]}
+  { v:1, names:LIB_NAMES.slice(10,17) },
+  { v:2, names:LIB_NAMES.slice(0,10) },
+  { v:3, names:LIB_NAMES.slice(17) }
 ];
+const LIB = {};
+LIB_NAMES.forEach(n => LIB[n.toLowerCase()] = LIBRARY[n]);
+const LEVELS = ["","Easy","Medium","Harder"];
+const BASES = ["Bread","Wraps","Veg","Potatoes","Yoghurt","Pasta","Rice"];
+const PROTEINS = ["Salmon","Chicken","Beef","Eggs","Tuna","No meat"];
 
-let state = {items:[], checks:{}, recipes:[], meals:[], tab:"home", offset:0, seedVersion:0, mealSeedVersion:0};
+const blank = tab => ({items:[], checks:{}, recipes:[], meals:[], have:null, plan:{}, tab:tab || "cook", offset:0, seedVersion:0, mealSeedVersion:0});
+let state = blank();
+const NOFILTER = () => ({max:60, level:0, base:[], protein:[], kit:0});
+let filter = NOFILTER(), railOpen = false, onlyNeeded = false, editing = false, picks = new Set(), openMeal = null;
 
 /* ---------- dates ---------- */
 function monday(d){
@@ -509,118 +463,76 @@ function monday(d){
   x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
   return x;
 }
-function iso(d){
-  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
-}
-function nowMonday(){ return monday(new Date()); }
-function shownWeek(){ const m = nowMonday(); m.setDate(m.getDate() + state.offset*7); return m; }
+function iso(d){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+function weekAt(off){ const m = monday(new Date()); m.setDate(m.getDate() + off*7); return m; }
 function span(m){
-  const end = new Date(m.getTime() + 6*DAY);
-  const a = {day:"numeric", month:"long"}, b = {day:"numeric", month:"long"};
-  if (m.getMonth() === end.getMonth())
-    return m.getDate() + "–" + end.toLocaleDateString("en-GB", b);
-  return m.toLocaleDateString("en-GB",a) + " – " + end.toLocaleDateString("en-GB", b);
+  const end = new Date(m); end.setDate(end.getDate() + 6);
+  const mon = d => d.toLocaleDateString("en-GB",{month:"short"});
+  return m.getMonth() === end.getMonth() ? m.getDate() + " to " + end.getDate() + " " + mon(end) : m.getDate() + " " + mon(m) + " to " + end.getDate() + " " + mon(end);
 }
-function greeting(){
-  const h = new Date().getHours();
-  if (h < 5) return "Still up.";
-  if (h < 12) return "Morning.";
-  if (h < 17) return "Afternoon.";
-  if (h < 21) return "Evening.";
-  return "Winding down.";
-}
-
-/* ---------- scheduling ----------
-   Every item shows up every week; you tick off what you're buying yourself. */
-function dueIn(){ return state.items; }
 function gotIn(key){ return state.checks[key] || []; }
+const thisKey = () => iso(weekAt(0));
 
-/* ---------- storage ----------
-   Plain localStorage, so this keeps working once the file is hosted on its
-   own URL (e.g. GitHub Pages) rather than previewed inside Claude. */
+/* ---------- storage ---------- */
+function payload(){
+  const p = {items:state.items, checks:state.checks, recipes:state.recipes, meals:state.meals, have:haveIds(), plan:state.plan, seedVersion:state.seedVersion, mealSeedVersion:state.mealSeedVersion};
+  if (spaces.active.type === "household") p.name = spaceLabel();
+  return p;
+}
+function fill(d){
+  return {items:d.items||[], checks:d.checks||{}, recipes:d.recipes||[], meals:d.meals||[], have:d.have||null, plan:d.plan||{}, seedVersion:d.seedVersion||0, mealSeedVersion:d.mealSeedVersion||0};
+}
 let saveTimer;
 function save(){
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
     try{
-      const payload = {items:state.items, checks:state.checks, recipes:state.recipes, meals:state.meals, seedVersion:state.seedVersion, mealSeedVersion:state.mealSeedVersion};
-      if (spaces.active.type === "household") payload.name = spaceLabel();
-      const json = JSON.stringify(payload);
+      const p = payload(), json = JSON.stringify(p);
       localStorage.setItem(spaceStorageKey(), json);
       const ref = spaceDocRef();
-      if (ref){
-        lastCloudPayload = json;
-        setDoc(ref, payload).catch(e => console.error("Cloud save failed", e));
-      }
+      if (ref){ lastCloudPayload = json; setDoc(ref, p).catch(e => console.error("Cloud save failed", e)); }
       const el = document.getElementById("saved");
-      el.classList.add("on");
-      setTimeout(() => el.classList.remove("on"), 1400);
+      el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 1400);
     }catch(e){ console.error("Could not save", e); }
   }, 350);
 }
 async function load(){
   try{
     const raw = localStorage.getItem(spaceStorageKey());
-    if (raw) Object.assign(state, JSON.parse(raw));
+    if (raw) Object.assign(state, fill(JSON.parse(raw)));
   }catch(e){ /* nothing stored yet */ }
-  if (!state.items) state.items = [];
-  if (!state.checks) state.checks = {};
-  if (!state.recipes) state.recipes = [];
-  if (!state.meals) state.meals = [];
-  if (!state.seedVersion) state.seedVersion = 0;
-  if (!state.mealSeedVersion) state.mealSeedVersion = 0;
-
-  if (spaces.active.type !== "personal") return;
-
   /* Local only: this copy may be older than the cloud one, so never push it
-     up from here. The sync listener adds the same seeds to the cloud copy. */
-  if (applySeeds()){
-    try{ localStorage.setItem(spaceStorageKey(), JSON.stringify({items:state.items, checks:state.checks, recipes:state.recipes, meals:state.meals, seedVersion:state.seedVersion, mealSeedVersion:state.mealSeedVersion})); }catch(e){}
-  }
+     up from here. The sync listener adds the same starters to the cloud copy. */
+  if (applySeeds()){ try{ localStorage.setItem(spaceStorageKey(), JSON.stringify(payload())); }catch(e){} }
 }
-
-/* Tops up new starter items and meals. Runs after loading and again after a
-   cloud update, because the cloud copy replaces everything held locally. */
-function applySeeds(){
-  if (spaces.active.type !== "personal") return false;
-  const existing = new Set(state.items.map(i => i.name.trim().toLowerCase()));
-  let added = false;
+function applySeeds(force){
+  if (spaces.active.type !== "personal" && !force) return false;
   const before = state.seedVersion + ":" + state.mealSeedVersion;
+  const key = s => s.trim().toLowerCase();
+  const items = new Set(state.items.map(i => key(i.name))), meals = new Set(state.meals.map(m => key(m.name)));
   SEEDS.filter(s => s.v > state.seedVersion).forEach(s => {
-    s.items.forEach(([name,cat]) => {
-      if (!existing.has(name.trim().toLowerCase())){ addItem(name,cat); existing.add(name.trim().toLowerCase()); added = true; }
-    });
+    s.items.forEach(([n,c]) => { if (!items.has(key(n))){ addItem(n,c); items.add(key(n)); } });
     state.seedVersion = s.v;
   });
-
-  const existingMeals = new Set(state.meals.map(m => m.name.trim().toLowerCase()));
   MEAL_SEEDS.filter(s => s.v > state.mealSeedVersion).forEach(s => {
-    s.meals.forEach(([name, ingredients, how]) => {
-      if (!existingMeals.has(name.trim().toLowerCase())){ addMeal(name, ingredients, how); existingMeals.add(name.trim().toLowerCase()); added = true; }
-    });
+    s.names.forEach(n => { if (!meals.has(key(n))){ addMeal({name:n, ingredients:LIBRARY[n].ing}); meals.add(key(n)); } });
     state.mealSeedVersion = s.v;
   });
-  return added || before !== state.seedVersion + ":" + state.mealSeedVersion;
+  return before !== state.seedVersion + ":" + state.mealSeedVersion;
 }
 
 /* ---------- cloud sync ---------- */
 function renderAccount(){
   const el = document.getElementById("account");
-  if (!el) return;
   if (cloudUser){
     const name = cloudUser.isAnonymous ? "Guest" : (cloudUser.displayName || "Synced").split(" ")[0];
-    el.innerHTML = '<span class="acct">' +
-      (cloudUser.photoURL ? '<img src="' + esc(cloudUser.photoURL) + '" alt="">' : '') +
-      '<span>' + esc(name) + '</span>' +
-      '<button id="signout">Sign out</button></span>';
+    el.innerHTML = '<span class="acct">' + (cloudUser.photoURL ? '<img src="' + esc(cloudUser.photoURL) + '" alt="">' : '<span>' + esc(name) + '</span>') + '<button id="signout">Sign out</button></span>';
     document.getElementById("signout").onclick = () => signOut(auth);
   } else {
-    const isHousehold = spaces.active.type === "household";
-    const label = isHousehold ? "Sign in to open this list" : "Sign in to sync";
-    el.innerHTML = '<button class="signin-btn" id="signin">' + esc(label) + '</button>';
+    const shared = spaces.active.type === "household";
+    el.innerHTML = '<button class="signin-btn" id="signin">' + (shared ? "Open this list" : "Sign in") + '</button>';
     document.getElementById("signin").onclick = () => {
-      const p = isHousehold ? signInAnonymously(auth) : signInWithPopup(auth, provider);
-      p.catch(e => alert("Sign-in failed: " + e.message));
+      (shared ? signInAnonymously(auth) : signInWithPopup(auth, provider)).catch(e => alert("Sign-in failed: " + e.message));
     };
   }
 }
@@ -631,10 +543,9 @@ function startSync(){
   if (!ref) return;
   unsubSnapshot = onSnapshot(ref, snap => {
     if (!snap.exists()){
-      const payload = {items:state.items, checks:state.checks, recipes:state.recipes, meals:state.meals, seedVersion:state.seedVersion, mealSeedVersion:state.mealSeedVersion};
-      if (spaces.active.type === "household") payload.name = spaceLabel();
-      lastCloudPayload = JSON.stringify(payload);
-      setDoc(ref, payload).catch(e => console.error("Cloud save failed", e));
+      const p = payload();
+      lastCloudPayload = JSON.stringify(p);
+      setDoc(ref, p).catch(e => console.error("Cloud save failed", e));
       return;
     }
     const d = snap.data();
@@ -642,381 +553,316 @@ function startSync(){
       const known = spaces.known.find(k => k.id === spaces.active.id);
       if (known && known.name !== d.name){ known.name = d.name; saveSpaces(); renderSpaceSwitcher(); }
     }
-    const payload = {items:d.items||[], checks:d.checks||{}, recipes:d.recipes||[], meals:d.meals||[], seedVersion:d.seedVersion||0, mealSeedVersion:d.mealSeedVersion||0};
-    const json = JSON.stringify(payload);
+    const p = fill(d), json = JSON.stringify(p);
     if (json === lastCloudPayload) return;
     lastCloudPayload = json;
-    Object.assign(state, payload);
+    Object.assign(state, p);
     localStorage.setItem(spaceStorageKey(), json);
     if (applySeeds()) save();
     render();
   }, e => console.error("Sync error", e));
 }
-function stopSync(){
-  if (unsubSnapshot) unsubSnapshot();
-  unsubSnapshot = null;
-  lastCloudPayload = null;
-}
+function stopSync(){ if (unsubSnapshot) unsubSnapshot(); unsubSnapshot = null; lastCloudPayload = null; }
 onAuthStateChanged(auth, user => {
   cloudUser = user;
   if (!user && spaces.active.type === "household"){
     signInAnonymously(auth).catch(e => console.error("Anonymous sign-in failed", e));
-    return; // onAuthStateChanged fires again once that resolves
+    return; // fires again once that resolves
   }
   if (user) startSync(); else stopSync();
-  renderAccount();
-  renderSpaceSwitcher();
+  renderAccount(); renderSpaceSwitcher();
 });
 
-/* ---------- render ---------- */
-const view = document.getElementById("view");
+/* ---------- lists, kitchen, meals ---------- */
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+const newId = () => Math.random().toString(36).slice(2,9);
+function addItem(name, cat){
+  name = name.trim();
+  if (!name) return null;
+  const it = {id:newId(), name, cat:cat || "Other"};
+  state.items.push(it);
+  return it;
+}
+function addMeal(m){ state.meals.push(Object.assign({id:newId()}, m)); }
+function matchCat(s){
+  if (!s) return "Other";
+  const q = s.trim().toLowerCase();
+  return AISLES.find(a => a.toLowerCase().includes(q)) || "Other";
+}
+/* What is at home. Until you touch it, it is whatever you ticked off this week or last. */
+function haveIds(){
+  if (!state.have) return [...new Set([...gotIn(thisKey()), ...gotIn(iso(weekAt(-1)))])];
+  return state.have;
+}
+function setHave(id, on){
+  const s = new Set(haveIds());
+  on ? s.add(id) : s.delete(id);
+  state.have = [...s];
+}
+const norm = s => s.toLowerCase().replace(/\(.*?\)/g,"").trim();
+function sameFood(a, b){ a = norm(a); b = norm(b); return !!a && !!b && (a === b || a.includes(b) || b.includes(a)); }
+const itemsFor = ing => state.items.filter(i => sameFood(ing, i.name));
+function hasFood(ing){ const h = haveIds(); return itemsFor(ing).some(i => h.includes(i.id)); }
+function info(m){
+  const lib = LIB[m.name.trim().toLowerCase()] || {};
+  const x = Object.assign({min:0, level:0, base:"Other", protein:"", cupboard:""}, lib, m);
+  if (lib.steps) Object.assign(x, {steps:lib.steps, cupboard:lib.cupboard});
+  x.missing = m.ingredients.filter(i => !hasFood(i));
+  return x;
+}
+const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
+const planned = key => (state.plan[key] || []).map(id => state.meals.find(m => m.id === id)).filter(Boolean);
+
+function matches(x, f){
+  return (f.max >= 60 || (x.min && x.min <= f.max)) && (!f.level || x.level === f.level) &&
+    (!f.base.length || f.base.includes(x.base)) && (!f.protein.length || f.protein.includes(x.protein)) &&
+    (f.kit === 0 || x.missing.length <= (f.kit === 1 ? 2 : 0));
+}
+/* Fewest things to buy first. Within that, mix the kinds of food so the page isn't all rice. */
+function shown(){
+  const list = state.meals.map(info).filter(x => matches(x, filter)), seen = {};
+  list.forEach(x => { const k = x.missing.length + x.base; seen[k] = (seen[k] || 0) + 1; x.turn = seen[k]; });
+  const rank = x => BASES.indexOf(x.base) < 0 ? 9 : BASES.indexOf(x.base);
+  return list.sort((a,b) => a.missing.length - b.missing.length || a.turn - b.turn || rank(a) - rank(b));
+}
+
+/* ---------- render ---------- */
+const view = document.getElementById("view"), dlg = document.getElementById("dlg");
+const TICKSVG = '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.4 4.6 9 10 3.2" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const pressed = b => ' aria-pressed="' + !!b + '"';
+const chip = (attr, val, on, text) => '<button class="chip" ' + attr + '="' + esc(val) + '"' + pressed(on) + '>' + esc(text || val) + '</button>';
 
 function render(){
   document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.tab === state.tab));
-  if (state.tab === "home") renderHome();
-  else if (state.tab === "week") renderWeek();
-  else if (state.tab === "month") renderMonth();
-  else if (state.tab === "list") renderList();
-  else renderRecipes();
+  const got = gotIn(thisKey()), need = neededIn(thisKey()).filter(n => !got.includes(n.item.id)).length, el = document.getElementById("left");
+  el.hidden = !need; el.textContent = need; el.title = need + " to buy for your meals";
+  const a = document.activeElement, keep = a && view.contains(a) ? [...a.attributes].find(x => x.name.startsWith("data-")) : null;
+  const rail = document.querySelector(".rail"), y = rail ? rail.scrollTop : 0;
+  if (state.tab === "shop") renderShop(); else renderCook();
+  const r2 = document.querySelector(".rail"); if (r2) r2.scrollTop = y;
+  if (keep){ const b = view.querySelector("[" + keep.name + '="' + CSS.escape(keep.value) + '"]'); if (b) b.focus({preventScroll:true}); }
+  if (dlg.open && openMeal) drawRecipe();
 }
 
-function renderHome(){
-  if (!state.items.length){
-    let h = '<div class="hero"><p class="greet">' + greeting() + '</p>' +
-            '<h1 class="herostat">Nothing to<br>track yet.</h1>' +
-            '<p class="herospan">Add what you usually buy and this page fills itself in.</p>' +
-            '<button class="btn herocta" data-goto="list">Build my list</button></div>';
-    view.innerHTML = h; return;
-  }
-
-  const nm = nowMonday(), key = iso(nm);
-  const due = dueIn(), got = gotIn(key);
-  const remaining = due.filter(i => !got.includes(i.id));
-
-  let h = '<div class="hero"><div class="herotop"><div>' +
-          '<p class="greet">' + greeting() + '</p>';
-
-  h += remaining.length === 0
-    ? '<h1 class="herostat">All sorted<br>for this week.</h1>'
-    : '<h1 class="herostat"><b>' + remaining.length + '</b> thing' + (remaining.length === 1 ? '' : 's') + '<br>left to pick up.</h1>';
-  h += '<p class="herospan">' + span(nm) + '</p></div><div class="heroicon">' + BASKET + '</div></div>';
-  h += '<button class="btn herocta" data-goto="week">Open this week\u2019s shop</button>';
-  h += '</div>';
-  view.innerHTML = h;
+function timeWords(){ return filter.max >= 60 ? "Any time" : filter.max + " min or less"; }
+function renderCook(){
+  const have = haveIds();
+  view.innerHTML = '<div class="cook"><aside class="rail' + (railOpen ? ' open' : '') + '" aria-label="Filters">' +
+    '<section><h3><label for="max">Time to make</label><output id="maxout">' + timeWords() + '</output></h3>' +
+      '<input type="range" id="max" min="5" max="60" step="5" value="' + filter.max + '"><div class="scale"><span>5 min</span><span>30</span><span>Any</span></div></section>' +
+    '<section><h3>What I have</h3><div class="seg">' + ["All meals","Almost","Ready now"].map((t,i) => '<button data-kit="' + i + '"' + pressed(filter.kit === i) + '>' + t + '</button>').join("") + '</div></section>' +
+    '<button class="btn soft pmenu" data-rail aria-expanded="' + railOpen + '" style="background:#fff">' + (railOpen ? 'Hide filters and kitchen' : 'More filters and my kitchen') + '</button>' +
+    '<section class="more"><h3>Difficulty</h3><div class="seg">' + ["Any"].concat(LEVELS.slice(1)).map((t,i) => '<button data-level="' + i + '"' + pressed(filter.level === i) + '>' + t + '</button>').join("") + '</div></section>' +
+    '<section class="more"><h3>Made with</h3><div class="chips">' + BASES.map(b => chip("data-base", b, filter.base.includes(b))).join("") + '</div></section>' +
+    '<section class="more"><h3>Protein</h3><div class="chips">' + PROTEINS.map(b => chip("data-protein", b, filter.protein.includes(b))).join("") + '</div></section>' +
+    '<section class="more kitchen"><h3>In my kitchen</h3><p class="note" style="margin-bottom:10px">Tap what you have at home. Things you tick off in Shop turn on by themselves.</p><div class="chips">' +
+      state.items.slice().sort((a,b) => AISLES.indexOf(a.cat) - AISLES.indexOf(b.cat)).map(i => chip("data-have", i.id, have.includes(i.id), i.name)).join("") + '</div></section>' +
+    '</aside><div class="main"><div class="lead"><h1 id="count" aria-live="polite"></h1><div class="row"><button class="btn butter" data-pick>Pick one for me</button><button class="btn soft" data-newmeal>Add a meal</button></div></div>' +
+    '<div id="grid"></div>' + linksHtml() + '</div></div>';
+  renderGrid();
 }
-
-function renderWeek(){
-  const m = shownWeek(), key = iso(m), due = dueIn(), got = gotIn(key);
-  let h = '<div class="weekbar"><h1 class="weekdate">' + span(m) + '</h1>' +
-          '<div class="nav"><button data-go="-1" aria-label="Previous week">‹</button>' +
-          '<button data-go="1" aria-label="Next week">›</button></div></div>';
-
-  if (!state.items.length){
-    h += '<div class="empty" style="margin-top:20px"><p>Nothing in your pantry yet. Add the things you buy regularly and each week will fill itself in.</p>' +
-         '<button class="btn" data-goto="list">Build my list</button></div>';
-    view.innerHTML = h; return;
-  }
-
-  const n = due.length, bought = due.filter(i => got.includes(i.id)).length;
-  h += '<p class="status">' + (bought === n ? "All " + n + " in the basket." : bought + " of " + n + " in the basket.");
-  h += '</p>';
-  if (state.offset !== 0) h += '<button class="today" data-go="0">Back to this week</button>';
-  else h += '<div style="height:16px"></div>';
-
-  AISLES.forEach(a => {
-    const rows = due.filter(i => i.cat === a);
-    if (!rows.length) return;
-    h += '<section class="aisle"><h2>' + a + '</h2>';
-    rows.forEach(i => {
-      const on = got.includes(i.id);
-      h += '<button class="row' + (on ? ' got' : '') + '" data-toggle="' + i.id + '">' +
-           '<span class="box">' + TICK + '</span><span class="name">' + esc(i.name) + '</span></button>';
-    });
-    h += '</section>';
-  });
-
-  h += '<details><summary>Add a new item</summary>';
-  h += '<div class="field" style="margin-top:14px"><input type="text" id="oneoff" placeholder="Something new, e.g. baking paper">' +
-       '<button class="btn" data-oneoff>Add</button></div></details>';
-  view.innerHTML = h;
-}
-
-function renderMonth(){
-  const base = shownWeek();
-  const total = state.items.length;
-  const weeks = [];
-  for (let k = -1; k < 5; k++){
-    const m = new Date(base.getTime() + k*7*DAY);
-    const got = gotIn(iso(m)).filter(id => state.items.some(i => i.id === id)).length;
-    weeks.push({m, got, off:state.offset + k});
-  }
-  let h = '<div class="weekbar"><h1 class="weekdate">' + base.toLocaleDateString("en-GB",{month:"long"}) +
-          ' <em>' + base.getFullYear() + '</em></h1>' +
-          '<div class="nav"><button data-go="-4" aria-label="Earlier">‹</button>' +
-          '<button data-go="4" aria-label="Later">›</button></div></div>';
-  h += '<p class="status">How much of your list you picked up each week.</p><div style="height:12px"></div>';
-  weeks.forEach(w => {
-    const pct = total ? Math.round(w.got / total * 100) : 0;
-    h += '<button class="mrow' + (w.off === 0 ? ' now' : '') + '" data-jump="' + w.off + '">' +
-         '<span class="mtop"><span class="mlabel">' + span(w.m) + '</span>' +
-         '<span class="mcount">' + (total ? w.got + ' of ' + total : 'nothing to buy') + '</span></span>' +
-         '<span class="bar"><i class="done" style="width:' + pct + '%"></i></span></button>';
-  });
-  view.innerHTML = h;
-}
-
-function renderList(){
-  let h = '<h1 class="weekdate" style="margin-bottom:6px">My list</h1>' +
-          '<p class="hint">Everything here shows up every week — tick off what you’re picking up.</p>';
-  h += '<div class="field"><input type="text" id="newname" placeholder="Add an item">' +
-       '<select id="newcat">' + AISLES.map(a => '<option>' + a + '</option>').join("") + '</select>' +
-       '<button class="btn" data-add>Add</button></div>';
-
-  h += '<h3 class="sec">Paste a whole list</h3>' +
-       '<p class="hint">One item per line. Add a category after a vertical bar if you want: <em>Milk | Dairy</em></p>' +
-       '<textarea id="bulk" placeholder="Tomatoes&#10;Milk | Dairy&#10;Washing up liquid | Household"></textarea>' +
-       '<div class="field" style="margin-top:10px"><button class="btn" data-bulk>Add these</button></div>';
-
-  if (state.items.length){
-    h += '<h3 class="sec">' + state.items.length + ' things you buy</h3>';
-    AISLES.forEach(a => {
-      const rows = state.items.filter(i => i.cat === a);
-      if (!rows.length) return;
-      h += '<section class="aisle" style="margin-bottom:18px"><h2>' + a + '</h2>';
-      rows.forEach(i => {
-        h += '<div class="item"><span class="iname">' + esc(i.name) + '</span>' +
-             '<select data-cat="' + i.id + '">' + AISLES.map(c => '<option' + (c === i.cat ? ' selected' : '') + '>' + c + '</option>').join("") + '</select>' +
-             '<button class="del" data-del="' + i.id + '" aria-label="Remove ' + esc(i.name) + '">×</button></div>';
-      });
-      h += '</section>';
-    });
-    h += '<div class="field" style="margin-top:24px"><button class="btn ghost" data-reset>Clear everything</button></div>';
-  }
-  view.innerHTML = h;
+function renderGrid(){
+  const list = shown(), n = list.length;
+  document.getElementById("count").textContent = (n === 1 ? "1 meal" : n + " meals") + (filter.kit === 2 ? " you can make right now" : filter.kit === 1 ? (n === 1 ? " that needs" : " that need") + " 2 things or fewer" : filter.max < 60 ? " in " + filter.max + " minutes or less" : " to choose from");
+  const now = planned(thisKey()).map(m => m.id);
+  document.getElementById("grid").innerHTML = n ? '<div class="grid">' + list.map(x =>
+    '<button class="meal t-' + (BASES.includes(x.base) ? x.base : "Other") + '" data-meal="' + x.id + '"><span class="tile">' + drawMeal(x.art) +
+    (x.min ? '<span class="flag">' + x.min + ' min</span>' : '') + (now.includes(x.id) ? '<span class="flag plan">This week</span>' : '') + '</span>' +
+    '<b>' + esc(x.name) + '</b>' + (x.level ? '<span class="meta">' + LEVELS[x.level] + (x.hands ? ', only ' + x.hands + ' min of work' : '') + '</span>' : '') +
+    (x.missing.length ? '<span class="need">Need ' + esc(x.missing.length > 2 ? x.missing.length + " things" : x.missing.map(lower).join(" and ")) + '</span>' : '<span class="need ok">You have everything</span>') + '</button>').join("") + '</div>'
+  : !state.meals.length ? '<div class="none"><h2>No meals here yet</h2><p>Start with the ' + LIB_NAMES.length + ' ready-made meals, or add your own.</p><button class="btn" data-starter>Add the ready-made meals</button></div>'
+  : '<div class="none"><h2>Nothing fits all of that</h2><p>' + (filter.kit ? 'Turn on what you have under In my kitchen, or show all meals.' : 'Give it more time or fewer filters.') + '</p><button class="btn" data-clear>Clear the filters</button></div>';
 }
 
 function ytId(url){
   const m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
   return m ? m[1] : null;
 }
-function hostOf(url){
-  try{ return new URL(url).hostname.replace(/^www\./,""); }
-  catch(e){ return url.replace(/^https?:\/\//,"").split("/")[0]; }
+function hostOf(url){ try{ return new URL(url).hostname.replace(/^www\./,""); }catch(e){ return url.split("/")[0]; } }
+const safeUrl = u => /^https?:\/\//i.test(u) ? u : "https://" + u.replace(/^[a-z]+:/i,"").replace(/^\/+/,"");
+function linksHtml(){
+  return '<section class="links"><h2>Recipes saved from the web</h2><div class="linkform"><input type="text" id="rurl" aria-label="Link" placeholder="Paste a YouTube or recipe link"><input type="text" id="rtitle" aria-label="Name" placeholder="Name (optional)"><button class="btn" data-addlink>Save link</button></div>' +
+    (state.recipes.length ? '<div class="lgrid">' + state.recipes.slice().reverse().map(r => {
+      const u = safeUrl(r.url), id = ytId(u);
+      return '<div class="lcard"><a href="' + esc(u) + '" target="_blank" rel="noopener">' + (id ? '<img src="https://img.youtube.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy">' : '<span class="host">' + esc(hostOf(u)) + '</span>') + esc(r.title) + '</a><button class="x" data-dellink="' + r.id + '" aria-label="Remove ' + esc(r.title) + '">×</button></div>';
+    }).join("") + '</div>' : '') + '</section>';
 }
-const LINK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9.5 14.5 14.5 9.5M8 16l-2.5 2.5a3 3 0 0 1-4.24-4.24L4 11.5M16 8l2.5-2.5a3 3 0 0 1 4.24 4.24L20.5 12" stroke-linecap="round"/></svg>';
 
-function howTo(m){
-  if (!m.steps || !m.steps.length) return "";
-  return '<details class="how"><summary>How to make it' + (m.time ? ' \u00b7 ' + esc(m.time) : '') + '</summary>' +
-    '<p class="how-cup">Serves 2.' + (m.cupboard ? ' From the cupboard: ' + esc(m.cupboard) + '.' : '') + '</p>' +
-    '<ol>' + m.steps.map(x => '<li>' + esc(x) + '</li>').join("") + '</ol></details>';
+/* ---------- one recipe ---------- */
+function drawRecipe(){
+  const m = state.meals.find(x => x.id === openMeal);
+  if (!m){ dlg.close(); return; }
+  const x = info(m), inPlan = planned(thisKey()).some(p => p.id === m.id);
+  const body = dlg.querySelector(".rec-body"), y = body ? body.scrollTop : 0;
+  dlg.className = "";
+  dlg.innerHTML = '<div class="rec"><div class="rec-art t-' + (BASES.includes(x.base) ? x.base : "Other") + '">' + drawMeal(x.art) + '<div class="rec-ing">' +
+    m.ingredients.map(i => '<button data-ing="' + esc(i) + '"' + pressed(hasFood(i)) + '>' + esc(i) + '</button>').join("") + '</div></div>' +
+    '<div class="rec-body"><div class="rec-head"><h2>' + esc(x.name) + '</h2><button class="x" data-close aria-label="Close">×</button></div>' +
+    '<p class="facts">' + [x.min ? x.min + " minutes" + (x.hands ? ", only " + x.hands + " of them work" : "") : "", LEVELS[x.level], x.steps ? "Serves 2" : ""].filter(Boolean).join(". ") + '.</p>' +
+    '<div class="row" style="flex-wrap:wrap"><button class="btn' + (inPlan ? ' soft' : '') + '" data-plan="' + m.id + '">' + (inPlan ? "Remove from this week" : x.missing.length ? "Cook this week and add to shop" : "Cook this week") + '</button></div>' +
+    (x.steps && x.steps.length ? '<ol>' + x.steps.map(s => '<li>' + esc(s) + '</li>').join("") + '</ol>' : '<p style="margin:22px 0">No steps saved for this one.</p>') +
+    (x.cupboard ? '<p class="cup"><strong>From the cupboard:</strong> ' + esc(x.cupboard) + '.</p>' : '') +
+    '<button class="btn danger" data-delmeal="' + m.id + '" style="margin-top:14px">Delete this meal</button></div></div>';
+  const b = dlg.querySelector(".rec-body"); if (b) b.scrollTop = y;
 }
-function renderRecipes(){
-  let h = '<h1 class="weekdate" style="margin-bottom:6px">Recipes</h1>' +
-          '<p class="hint">Meals you cook, and links you\u2019ve saved.</p>';
+function showMeal(id){ openMeal = id; drawRecipe(); if (!dlg.open) dlg.showModal(); }
+function showForm(){
+  openMeal = null; picks = new Set(); dlg.className = "small";
+  const opt = (a, v) => a.map((t,i) => '<option value="' + (v ? i + 1 : t) + '">' + t + '</option>').join("");
+  dlg.innerHTML = '<div class="form"><div class="rec-head"><h2>Add a meal</h2><button class="x" data-close aria-label="Close">×</button></div>' +
+    '<label class="f">Name<input type="text" id="mname"></label><div class="two"><label class="f">Minutes<input type="number" id="mmin" min="1" max="600" value="20"></label>' +
+    '<label class="f">Difficulty<select class="sel" id="mlevel">' + opt(LEVELS.slice(1), true) + '</select></label><label class="f">Made with<select class="sel" id="mbase">' + opt(BASES.concat("Other")) + '</select></label></div>' +
+    '<label class="f">Protein<select class="sel" id="mprot">' + opt(PROTEINS) + '</select></label>' +
+    '<div><p style="font-weight:600;font-size:14px;margin-bottom:8px">What does it need?</p><div class="chips">' + state.items.map(i => chip("data-mpick", i.name, false)).join("") + '</div></div>' +
+    '<label class="f">Steps, one per line (optional)<textarea id="msteps"></textarea></label><p class="note" id="merr" role="alert" style="color:var(--tomato)"></p><button class="btn" data-savemeal>Save meal</button></div>';
+  if (!dlg.open) dlg.showModal();
+}
 
-  h += '<h3 class="sec">Meals I cook</h3>' +
-       '<p class="hint">Ready to cook is based on what you\u2019ve ticked off this week \u2014 it updates as you shop.</p>';
-
-  if (state.meals.length){
-    const gotIds = gotIn(iso(nowMonday()));
-    const pantryNames = state.items.filter(i => gotIds.includes(i.id)).map(i => i.name);
-    state.meals.slice().reverse().forEach(m => {
-      const missing = m.ingredients.filter(ing => !ingredientInPantry(ing, pantryNames));
-      const ready = missing.length === 0;
-      h += '<div class="meal' + (ready ? ' ready' : '') + '">' +
-           '<div class="meal-top"><span class="meal-name">' + esc(m.name) + '</span>' +
-           '<button class="del" data-del-meal="' + m.id + '" aria-label="Remove ' + esc(m.name) + '">\u00d7</button></div>' +
-           '<div class="meal-ings">' + m.ingredients.map(ing => {
-             const has = ingredientInPantry(ing, pantryNames);
-             return '<span class="ing' + (has ? ' has' : ' miss') + '">' + esc(ing) + '</span>';
-           }).join("") + '</div>' +
-           '<p class="meal-status' + (ready ? ' ready' : '') + '">' +
-           (ready ? "You\u2019ve got everything for this." : "Missing: " + esc(missing.join(", "))) +
-           '</p>' + howTo(m) + '</div>';
-    });
-  } else {
-    h += '<div class="empty"><p>No meals added yet.</p></div>';
+/* ---------- shop ---------- */
+/* Items this week's meals need and you don't have at home. */
+function neededIn(key){
+  const out = new Map(), got = gotIn(key);
+  planned(key).forEach(m => m.ingredients.forEach(ing => {
+    const its = itemsFor(ing);
+    if (!its.length) return;
+    const bought = its.find(i => got.includes(i.id));
+    if (!bought && hasFood(ing)) return;
+    const it = bought || its[0];
+    if (!out.has(it.id)) out.set(it.id, {item:it, meals:[]});
+    if (!out.get(it.id).meals.includes(m.name)) out.get(it.id).meals.push(m.name);
+  }));
+  return [...out.values()];
+}
+function renderShop(){
+  const m = weekAt(state.offset), key = iso(m), got = gotIn(key), have = haveIds(), need = new Map(neededIn(key).map(n => [n.item.id, n.meals])), plan = planned(key);
+  const start = state.offset - ((state.offset % 6) + 6) % 6;
+  let h = '<div class="shop"><nav class="weeks" aria-label="Weeks"><button class="warr" data-week="' + (state.offset - 1) + '" aria-label="Week before">‹</button>';
+  for (let o = start; o < start + 6; o++){
+    const w = weekAt(o), n = gotIn(iso(w)).filter(id => state.items.some(i => i.id === id)).length;
+    h += '<button class="week" data-week="' + o + '"' + pressed(o === state.offset) + '><span>' + (o === 0 ? "This week" : o === 1 ? "Next week" : span(w)) + '</span><small>' + n + ' bought</small><i style="--w:' + (state.items.length ? Math.round(n / state.items.length * 100) : 0) + '%"></i></button>';
   }
-
-  h += '<div class="field" style="margin-top:14px"><input type="text" id="mname" placeholder="Meal name"></div>';
-  if (state.items.length){
-    h += '<p class="hint" style="margin-bottom:8px">Tap the things it needs:</p>';
-    h += '<div class="ipicks">' + state.items.map(i => {
-      const on = draftMealIngredients.has(i.name);
-      return '<button class="ipick' + (on ? ' on' : '') + '" data-ing-pick="' + esc(i.name) + '">' + esc(i.name) + '</button>';
-    }).join("") + '</div>';
-  } else {
-    h += '<p class="hint">Add things to My list first — then you can pick them as ingredients here.</p>';
-  }
-  h += '<div class="field" style="margin-top:12px"><button class="btn" data-add-meal>Add meal</button></div>';
-
-  h += '<h3 class="sec">Saved links</h3>' +
-       '<p class="hint">Paste a link and save it here \u2014 tap a card to open it.</p>';
-  h += '<div class="field"><input type="text" id="rurl" placeholder="Paste a link">' +
-       '<input type="text" id="rtitle" placeholder="Title (optional)">' +
-       '<button class="btn" data-add-recipe>Save</button></div>';
-
-  if (!state.recipes.length){
-    h += '<div class="empty" style="margin-top:20px"><p>No recipes saved yet.</p></div>';
-    view.innerHTML = h; return;
-  }
-
-  h += '<div class="rgrid">';
-  state.recipes.slice().reverse().forEach(r => {
-    const id = ytId(r.url), host = hostOf(r.url);
-    const thumb = id
-      ? '<img class="rthumb" src="https://img.youtube.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy">'
-      : '<div class="rthumb rthumb-fallback">' + LINK_ICON + '<span class="rhost">' + esc(host) + '</span></div>';
-    h += '<div class="rcard"><a class="rlink" href="' + esc(r.url) + '" target="_blank" rel="noopener">' +
-         thumb + '<span class="rtitle">' + esc(r.title) + '</span></a>' +
-         '<button class="rdel" data-del-recipe="' + r.id + '" aria-label="Remove ' + esc(r.title) + '">×</button></div>';
-  });
-  h += '</div>';
-  view.innerHTML = h;
+  h += '<button class="warr" data-week="' + (state.offset + 1) + '" aria-label="Week after">›</button></nav>';
+  if (plan.length) h += '<div class="planned"><strong>Cooking:</strong>' + plan.map(p => { const x = info(p); return '<span class="pm t-' + (BASES.includes(x.base) ? x.base : "Other") + '"><button data-meal="' + p.id + '">' + drawMeal(x.art) + esc(p.name) + '</button><button class="x" data-unplan="' + p.id + '" aria-label="Remove ' + esc(p.name) + ' from this week">×</button></span>'; }).join("") + '</div>';
+  const toGo = [...need.keys()].filter(id => !got.includes(id)).length;
+  h += '<div class="lead"><h1>' + (plan.length ? (toGo ? toGo + (toGo === 1 ? " thing" : " things") + " to buy for your meals" : "You have everything for your meals") : got.length ? got.length + " in the basket" : "What are you buying?") + '</h1></div>' +
+    '<div class="shoptools"><div class="addbar"><input type="text" id="newname" aria-label="New item" placeholder="Add something, e.g. baking paper"><select class="sel" id="newcat" aria-label="Aisle">' + AISLES.map(a => '<option' + (a === "Other" ? ' selected' : '') + '>' + a + '</option>').join("") + '</select><button class="btn" data-add>Add</button></div>' +
+    '<div class="seg"><button data-view="all"' + pressed(!onlyNeeded && !editing) + '>Whole list</button><button data-view="need"' + pressed(onlyNeeded && !editing) + '>For my meals</button><button data-view="edit"' + pressed(editing) + '>Edit list</button></div></div>';
+  const rows = state.items.filter(i => editing || !onlyNeeded || need.has(i.id));
+  if (!rows.length) h += '<div class="none"><h2>' + (state.items.length ? "Nothing to buy for your meals" : "Your list is empty") + '</h2><p>' + (state.items.length ? "Choose a meal in Cook and press Cook this week. What you are missing shows up here." : "Add the things you usually buy.") + '</p>' + (state.items.length ? '<button class="btn" data-tab="cook">Choose a meal</button>' : '') + '</div>';
+  h += '<div class="aisles">' + AISLES.map(a => {
+    const its = rows.filter(i => i.cat === a || (a === "Other" && !AISLES.includes(i.cat)));
+    if (!its.length) return "";
+    if (!editing) its.sort((p,q) => need.has(q.id) - need.has(p.id));
+    return '<section class="aisle"><h2>' + a + '</h2>' + its.map(i => editing
+      ? '<div class="it"><span class="nm">' + esc(i.name) + '</span><select data-cat="' + i.id + '" aria-label="Aisle for ' + esc(i.name) + '">' + AISLES.map(c => '<option' + (c === i.cat ? ' selected' : '') + '>' + c + '</option>').join("") + '</select><button class="x" data-del="' + i.id + '" aria-label="Remove ' + esc(i.name) + '">×</button></div>'
+      : '<button class="it' + (need.has(i.id) && !got.includes(i.id) ? ' need' : '') + '" data-toggle="' + i.id + '"' + pressed(got.includes(i.id)) + '><span class="tick">' + TICKSVG + '</span><span class="nm">' + esc(i.name) +
+        (got.includes(i.id) ? '' : need.has(i.id) ? '<small>For ' + esc(need.get(i.id).map(lower).join(", ")) + '</small>' : have.includes(i.id) ? '<small>Already at home</small>' : '') + '</span></button>').join("") + '</section>';
+  }).join("") + '</div>';
+  if (editing) h += '<div class="bulk"><h2>Paste a whole list</h2><p class="note">One item per line. Add the aisle after a bar if you want, like: Milk | Dairy</p><textarea id="bulk" aria-label="Items to add"></textarea><button class="btn" data-bulk>Add these</button><button class="btn danger" data-reset>Clear the whole list</button></div>';
+  view.innerHTML = h + '</div>';
 }
 
-/* ---------- editing ---------- */
-function addItem(name, cat){
-  name = name.trim();
-  if (!name) return;
-  state.items.push({
-    id: Math.random().toString(36).slice(2,9),
-    name, cat: cat || "Other"
-  });
-}
-function addMeal(name, ingredients, how){
-  name = name.trim();
-  if (!name) return;
-  const list = (Array.isArray(ingredients) ? ingredients : String(ingredients).split(","))
-    .map(s => s.trim()).filter(Boolean);
-  state.meals.push(Object.assign({ id: Math.random().toString(36).slice(2,9), name, ingredients: list }, how || {}));
-}
-function normIng(s){ return s.trim().toLowerCase().replace(/\(.*?\)/g, "").trim(); }
-function ingredientInPantry(ing, pantryNames){
-  const a = normIng(ing);
-  if (!a) return false;
-  return pantryNames.some(p => {
-    const b = normIng(p);
-    return b && (a === b || a.includes(b) || b.includes(a));
-  });
-}
-function matchCat(s){
-  if (!s) return "Other";
-  const q = s.trim().toLowerCase();
-  return AISLES.find(a => a.toLowerCase().startsWith(q) || a.toLowerCase().includes(q)) || "Other";
-}
 /* ---------- events ---------- */
+const flip = (a, v) => a.includes(v) ? a.filter(x => x !== v) : a.concat(v);
+function done(){ save(); render(); }
+const val = id => document.getElementById(id).value.trim();
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-tab],[data-goto],[data-go],[data-toggle],[data-jump],[data-add],[data-bulk],[data-del],[data-reset],[data-oneoff],[data-add-recipe],[data-del-recipe],[data-add-meal],[data-del-meal],[data-ing-pick]");
-  if (!t) return;
-
-  if (t.dataset.tab){ state.tab = t.dataset.tab; return render(); }
-  if (t.dataset.goto){ state.tab = t.dataset.goto; return render(); }
-
-  if (t.dataset.go !== undefined){
-    const g = Number(t.dataset.go);
-    state.offset = g === 0 ? 0 : state.offset + g;
-    return render();
+  if (e.target === dlg){ dlg.close(); return; }
+  const t = e.target.closest("button"); if (!t) return;
+  const d = t.dataset, has = k => k in d;
+  if (has("tab")){ state.tab = d.tab; render(); scrollTo(0,0); }
+  else if (has("close")) dlg.close();
+  else if (has("rail")){ railOpen = !railOpen; render(); }
+  else if (has("kit")){ filter.kit = +d.kit; render(); }
+  else if (has("level")){ filter.level = +d.level; render(); }
+  else if (has("base")){ filter.base = flip(filter.base, d.base); render(); }
+  else if (has("protein")){ filter.protein = flip(filter.protein, d.protein); render(); }
+  else if (has("clear")){ filter = NOFILTER(); render(); }
+  else if (has("have")){ setHave(d.have, !haveIds().includes(d.have)); done(); }
+  else if (has("starter")){ applySeeds(true); done(); }
+  else if (has("pick")){
+    const l = shown(); if (!l.length) return;
+    const best = l.filter(x => x.missing.length === l[0].missing.length), pool = best.length > 2 ? best : l;
+    showMeal(pool[Math.floor(Math.random()*pool.length)].id);
   }
-  if (t.dataset.jump !== undefined){
-    state.offset = Number(t.dataset.jump); state.tab = "week"; return render();
+  else if (has("meal")) showMeal(d.meal);
+  else if (has("newmeal")) showForm();
+  else if (has("mpick")){ picks.has(d.mpick) ? picks.delete(d.mpick) : picks.add(d.mpick); t.setAttribute("aria-pressed", picks.has(d.mpick)); }
+  else if (has("savemeal")){
+    const name = val("mname"), err = document.getElementById("merr");
+    if (!name){ err.textContent = "Give the meal a name."; return; }
+    if (!picks.size){ err.textContent = "Tap at least one thing it needs."; return; }
+    const m = {name, ingredients:[...picks], min:Math.max(1, +val("mmin") || 20), level:+val("mlevel"), base:val("mbase"), protein:val("mprot")};
+    const steps = val("msteps").split("\n").map(s => s.trim()).filter(Boolean); if (steps.length) m.steps = steps;
+    addMeal(m); filter = NOFILTER(); dlg.close(); done();
   }
-  if (t.dataset.toggle){
-    const key = iso(shownWeek()), id = t.dataset.toggle;
-    const list = state.checks[key] || (state.checks[key] = []);
-    const at = list.indexOf(id);
-    at === -1 ? list.push(id) : list.splice(at,1);
-    save(); return render();
+  else if (has("ing")){
+    const its = itemsFor(d.ing), on = hasFood(d.ing);
+    if (!its.length) its.push(addItem(d.ing, "Other"));
+    on ? its.forEach(i => setHave(i.id, false)) : setHave(its[0].id, true);
+    done();
   }
-  if (t.hasAttribute("data-oneoff")){
-    const inp = document.getElementById("oneoff");
-    if (!inp.value.trim()) return;
-    addItem(inp.value, "Other");
-    save(); return render();
+  else if (has("plan")){
+    const k = thisKey(), m = state.meals.find(x => x.id === d.plan);
+    state.plan[k] = flip(state.plan[k] || [], d.plan);
+    if (state.plan[k].includes(d.plan)) m.ingredients.forEach(i => { if (!itemsFor(i).length) addItem(i, "Other"); });
+    done();
   }
-  if (t.hasAttribute("data-add")){
-    addItem(document.getElementById("newname").value, document.getElementById("newcat").value);
-    save(); return render();
+  else if (has("unplan")){ const k = iso(weekAt(state.offset)); state.plan[k] = (state.plan[k] || []).filter(x => x !== d.unplan); done(); }
+  else if (has("delmeal")){
+    if (!confirm("Delete this meal?")) return;
+    state.meals = state.meals.filter(m => m.id !== d.delmeal); dlg.close(); done();
   }
-  if (t.hasAttribute("data-bulk")){
-    const lines = document.getElementById("bulk").value.split("\n");
-    lines.forEach(l => {
-      if (!l.trim()) return;
-      const p = l.split("|");
-      addItem(p[0], matchCat(p[1]));
-    });
-    save(); return render();
+  else if (has("week")){ state.offset = +d.week; render(); }
+  else if (has("view")){ editing = d.view === "edit"; onlyNeeded = d.view === "need"; render(); }
+  else if (has("toggle")){
+    const k = iso(weekAt(state.offset)), had = gotIn(k).includes(d.toggle);
+    state.have = haveIds().slice();
+    state.checks[k] = flip(gotIn(k), d.toggle);
+    if (state.offset === 0) setHave(d.toggle, !had);
+    done();
   }
-  if (t.dataset.del){
-    state.items = state.items.filter(i => i.id !== t.dataset.del);
-    save(); return render();
-  }
-  if (t.hasAttribute("data-reset")){
+  else if (has("add")){ if (addItem(val("newname"), val("newcat"))){ done(); document.getElementById("newname").focus(); } }
+  else if (has("bulk")){ val("bulk").split("\n").forEach(l => { const p = l.split("|"); addItem(p[0], matchCat(p[1])); }); done(); }
+  else if (has("del")){ state.items = state.items.filter(i => i.id !== d.del); state.have = haveIds().filter(i => i !== d.del); done(); }
+  else if (has("reset")){
     if (!confirm("Remove every item and all the weeks you have ticked off?")) return;
-    state.items = []; state.checks = {};
-    save(); return render();
+    state.items = []; state.checks = {}; state.have = []; done();
   }
-  if (t.hasAttribute("data-add-recipe")){
-    const urlInp = document.getElementById("rurl"), titleInp = document.getElementById("rtitle");
-    const url = urlInp.value.trim();
-    if (!url) return;
-    const title = titleInp.value.trim() || (ytId(url) ? "YouTube video" : hostOf(url));
-    state.recipes.push({id: Math.random().toString(36).slice(2,9), url, title});
-    save(); return render();
+  else if (has("addlink")){
+    const u = val("rurl"); if (!u) return;
+    const url = safeUrl(u);
+    state.recipes.push({id:newId(), url, title:val("rtitle") || (ytId(url) ? "YouTube video" : hostOf(url))}); done();
   }
-  if (t.dataset.delRecipe){
-    state.recipes = state.recipes.filter(r => r.id !== t.dataset.delRecipe);
-    save(); return render();
-  }
-  if (t.dataset.ingPick){
-    const v = t.dataset.ingPick;
-    draftMealIngredients.has(v) ? draftMealIngredients.delete(v) : draftMealIngredients.add(v);
-    t.classList.toggle("on");
-    return;
-  }
-  if (t.hasAttribute("data-add-meal")){
-    const nameInp = document.getElementById("mname");
-    if (!nameInp.value.trim() || !draftMealIngredients.size) return;
-    addMeal(nameInp.value, Array.from(draftMealIngredients));
-    draftMealIngredients = new Set();
-    save(); return render();
-  }
-  if (t.dataset.delMeal){
-    state.meals = state.meals.filter(m => m.id !== t.dataset.delMeal);
-    save(); return render();
-  }
+  else if (has("dellink")){ state.recipes = state.recipes.filter(r => r.id !== d.dellink); done(); }
 });
-
+document.addEventListener("input", e => {
+  if (e.target.id !== "max") return;
+  filter.max = +e.target.value;
+  document.getElementById("maxout").textContent = timeWords();
+  renderGrid();
+});
 document.addEventListener("change", e => {
   const el = e.target;
   if (el.id === "spacesel"){
-    const v = el.value;
-    if (v === "__new") createSharedList();
-    else if (v === "personal") switchSpace({type:"personal"});
-    else if (v.startsWith("h:")) switchSpace({type:"household", id:v.slice(2)});
-    renderSpaceSwitcher();
-    return;
+    if (el.value === "__new") createSharedList();
+    else if (el.value === "personal") switchSpace({type:"personal"});
+    else switchSpace({type:"household", id:el.value.slice(2)});
+    renderSpaceSwitcher(); return;
   }
-  const id = el.dataset.cat;
-  if (!id) return;
-  const it = state.items.find(i => i.id === id);
-  if (!it) return;
-  it.cat = el.value;
-  save(); render();
+  const it = el.dataset.cat && state.items.find(i => i.id === el.dataset.cat);
+  if (it){ it.cat = el.value; done(); }
 });
-
 document.addEventListener("keydown", e => {
-  if (e.key !== "Enter") return;
-  if (e.target.id === "newname") document.querySelector("[data-add]").click();
-  if (e.target.id === "oneoff") document.querySelector("[data-oneoff]").click();
-  if (e.target.id === "rurl" || e.target.id === "rtitle") document.querySelector("[data-add-recipe]").click();
-  if (e.target.id === "mname") document.querySelector("[data-add-meal]").click();
+  const go = {newname:"[data-add]", rurl:"[data-addlink]", rtitle:"[data-addlink]", mname:"[data-savemeal]"}[e.target.id];
+  if (e.key === "Enter" && go) document.querySelector(go).click();
 });
+dlg.addEventListener("close", () => { openMeal = null; });
 
 checkJoinLink();
 renderAccount();
 renderSpaceSwitcher();
 load().then(render);
 </script>
+</body>
+</html>
