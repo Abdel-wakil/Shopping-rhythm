@@ -174,6 +174,12 @@
   .empty{border:1px dashed var(--line);border-radius:var(--radius);padding:28px 20px;text-align:center}
   .empty p{margin:0 0 14px;color:var(--ink2)}
 
+  .how{margin-top:10px;border-top:1px solid var(--line);padding-top:4px}
+  .how summary{cursor:pointer;padding:9px 0;font-weight:700;font-size:15px;color:var(--leaf)}
+  .how summary:focus-visible{outline:2px solid var(--beet);outline-offset:2px}
+  .how-cup{margin:2px 0 8px;font-size:14px;color:var(--ink2)}
+  .how ol{margin:0 0 6px;padding-left:22px}
+  .how li{margin-bottom:7px}
   /* ---- recipes ---- */
   .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:22px}
   .rcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
@@ -393,6 +399,19 @@ const SEEDS = [
     ["Milk","Dairy & eggs","weekly"],
     ["Oil","Dry & tinned","monthly"],
     ["Sugar","Dry & tinned","monthly"]
+  ]},
+  { v:3, items:[
+    ["Salmon fillets","Meat & fish"],
+    ["Beef steak","Meat & fish"],
+    ["Peppers","Produce"],
+    ["Potatoes","Produce"],
+    ["Garlic","Produce"],
+    ["Lemons","Produce"],
+    ["Natural yoghurt","Dairy & eggs"],
+    ["Soy sauce","Dry & tinned"],
+    ["Honey","Dry & tinned"],
+    ["Paprika","Dry & tinned"],
+    ["Cumin","Dry & tinned"]
   ]}
 ];
 
@@ -406,6 +425,79 @@ const MEAL_SEEDS = [
     ["Beef burgers", ["Minced beef","Burger buns"]],
     ["Beef tacos", ["Minced beef","Taco shells"]],
     ["Tuna sandwich", ["Tuna","Bread","Tomato","Salad"]]
+  ]},
+  /* Third entry = how to make it. Newest shows first on the page. */
+  { v:2, meals:[
+    ["Shakshuka (eggs in tomato sauce)", ["Eggs","Tomatoes","Onions","Peppers","Bread"], {
+      time:"25 min", cupboard:"oil, 2 garlic cloves, 1 tsp cumin, 1 tsp paprika, salt",
+      steps:["Fry 1 sliced onion and 1 sliced pepper in oil for 8 minutes, until soft.",
+        "Add the chopped garlic, cumin and paprika. Stir for 1 minute.",
+        "Add 5 or 6 chopped tomatoes (or 1 tin) and a pinch of salt. Simmer 8 minutes, until thick.",
+        "Make 4 dips and crack an egg into each. Cover and cook 5 to 6 minutes, until the whites are set.",
+        "Eat from the pan with bread."]}],
+    ["Garlic yoghurt chicken with bread", ["Chicken breast","Natural yoghurt","Tomatoes","Lemons","Bread"], {
+      time:"25 min", cupboard:"oil, 2 garlic cloves, 1 tsp paprika, 1 tsp cumin, salt",
+      steps:["Cut 2 chicken breasts into strips. Mix with 2 tbsp yoghurt, 1 crushed garlic clove, the paprika, cumin, salt and half a lemon's juice.",
+        "Leave 10 minutes while you chop the tomatoes.",
+        "Fry in a hot oiled pan for 8 to 10 minutes, turning, until there is no pink in the middle.",
+        "Stir 1 crushed garlic clove and a pinch of salt into 4 tbsp yoghurt for the sauce.",
+        "Pile chicken, tomatoes and sauce onto the bread."]}],
+    ["One-tray paprika chicken and rice", ["Chicken thighs","Rice","Onions","Peppers"], {
+      time:"60 min, 10 of them work", cupboard:"oil, 2 garlic cloves, 2 tsp paprika, 1 tsp cumin, salt, stock cube if you have one",
+      steps:["Heat the oven to 200\u00b0C (180\u00b0C fan).",
+        "In a deep oven dish, mix 200 g rinsed rice, 1 sliced onion, 1 sliced pepper, the garlic and 1 tsp paprika.",
+        "Pour over 450 ml boiling water with the stock cube. Rub 4 thighs with oil, salt, cumin and the rest of the paprika, and lay them on top.",
+        "Cover tightly with foil and bake 40 minutes.",
+        "Take the foil off and bake 10 more minutes. The rice should be soft and the chicken juices clear, with no pink."]}],
+    ["Steak and pepper stir-fry with rice", ["Beef steak","Peppers","Onions","Rice"], {
+      time:"20 min", cupboard:"oil, 2 garlic cloves, 3 tbsp soy sauce, 1 tbsp honey",
+      steps:["Put 150 g rice on to cook. Slice 1 large steak into thin strips, across the grain.",
+        "Get the pan very hot with a little oil. Sear the strips 1 to 2 minutes, then take them out.",
+        "Fry 1 sliced onion and 2 sliced peppers for 4 minutes, so they keep some bite.",
+        "Add the garlic, soy sauce, honey and a splash of water. Bubble for 1 minute.",
+        "Put the steak back for 30 seconds and serve on the rice."]}],
+    ["Steak with crispy garlic potatoes", ["Beef steak","Potatoes","Tomatoes"], {
+      time:"35 min", cupboard:"oil, 2 garlic cloves, salt, pepper",
+      steps:["Take 2 steaks out of the fridge. Cut 500 g potatoes into 2 cm cubes and boil 8 minutes, then drain well.",
+        "Fry the potatoes in oil for 12 to 15 minutes, until golden. Add the chopped garlic for the last minute.",
+        "Dry the steaks, then rub with oil, salt and pepper. Get a second pan very hot.",
+        "For a 2 cm steak: about 2 minutes a side for medium-rare, 3 for medium, 4 or more for well done.",
+        "Rest the steaks 5 minutes. Fry halved tomatoes in the steak pan while you wait."]}],
+    ["Keema (spiced mince) with rice", ["Minced beef","Onions","Tomatoes","Frozen vegetables","Natural yoghurt","Rice"], {
+      time:"30 min", cupboard:"oil, 3 garlic cloves, 2 tsp cumin, 1 tsp paprika, salt",
+      steps:["Put 150 g rice on to cook. Fry 1 chopped onion in oil for 6 minutes.",
+        "Add 400 g mince. Break it up and fry until browned all over, about 6 minutes.",
+        "Add the garlic, cumin, paprika and salt. Stir for 1 minute.",
+        "Add 3 chopped tomatoes and a small glass of water. Simmer 10 minutes.",
+        "Stir in 2 handfuls of frozen vegetables for 4 minutes. Serve on rice with a spoon of yoghurt."]}],
+    ["Sticky beef rice bowl", ["Minced beef","Peppers","Eggs","Rice"], {
+      time:"20 min", cupboard:"oil, 2 garlic cloves, 3 tbsp soy sauce, 1 tbsp honey",
+      steps:["Put 150 g rice on to cook.",
+        "Fry 400 g mince on high heat for 8 minutes, until browned and a bit crispy.",
+        "Add 1 chopped pepper and the garlic for 2 minutes.",
+        "Add the soy sauce and honey. Cook 2 minutes, until sticky.",
+        "Serve on the rice with a fried egg on top."]}],
+    ["Salmon egg fried rice", ["Salmon fillets","Rice","Eggs","Frozen vegetables"], {
+      time:"15 min", cupboard:"oil, 1 garlic clove, 2 tbsp soy sauce",
+      steps:["Best with cold cooked rice. Cool it and put it in the fridge within 1 hour of cooking, and use it within 24 hours.",
+        "Fry 2 salmon fillets 4 minutes a side, flake them and set aside.",
+        "In the same pan, fry 2 handfuls of frozen vegetables and the garlic for 3 minutes.",
+        "Push to one side, scramble 2 eggs in the space, then add 2 bowls of cold rice.",
+        "Fry on high heat until the rice is steaming hot all the way through. Stir in the soy sauce and salmon."]}],
+    ["One-tray lemon salmon and potatoes", ["Salmon fillets","Potatoes","Lemons","Natural yoghurt"], {
+      time:"45 min, 10 of them work", cupboard:"oil, 1 garlic clove, 1 tsp paprika, salt, pepper",
+      steps:["Heat the oven to 200\u00b0C (180\u00b0C fan). Cut 500 g potatoes into 2 cm cubes and toss with oil, salt and paprika.",
+        "Roast 28 minutes, turning once.",
+        "Push them aside and add 2 salmon fillets with oil, salt, pepper and lemon slices on top.",
+        "Roast 12 to 15 minutes more, until the salmon flakes easily.",
+        "Mix 4 tbsp yoghurt with the crushed garlic and a squeeze of lemon. Spoon over."]}],
+    ["Honey soy salmon rice bowl", ["Salmon fillets","Rice","Frozen vegetables"], {
+      time:"20 min", cupboard:"oil, 1 garlic clove, 3 tbsp soy sauce, 1 tbsp honey",
+      steps:["Put 150 g rice on to cook. Mix the soy sauce, honey and crushed garlic.",
+        "Fry 2 salmon fillets in a little oil, skin side down, for 5 minutes. Turn and cook 2 minutes.",
+        "Turn the heat down, pour in the sauce and spoon it over the salmon for 1 minute, until shiny.",
+        "Boil or microwave 2 handfuls of frozen vegetables.",
+        "Serve on the rice with the sauce from the pan."]}]
   ]}
 ];
 
@@ -480,8 +572,20 @@ async function load(){
 
   if (spaces.active.type !== "personal") return;
 
+  /* Local only: this copy may be older than the cloud one, so never push it
+     up from here. The sync listener adds the same seeds to the cloud copy. */
+  if (applySeeds()){
+    try{ localStorage.setItem(spaceStorageKey(), JSON.stringify({items:state.items, checks:state.checks, recipes:state.recipes, meals:state.meals, seedVersion:state.seedVersion, mealSeedVersion:state.mealSeedVersion})); }catch(e){}
+  }
+}
+
+/* Tops up new starter items and meals. Runs after loading and again after a
+   cloud update, because the cloud copy replaces everything held locally. */
+function applySeeds(){
+  if (spaces.active.type !== "personal") return false;
   const existing = new Set(state.items.map(i => i.name.trim().toLowerCase()));
   let added = false;
+  const before = state.seedVersion + ":" + state.mealSeedVersion;
   SEEDS.filter(s => s.v > state.seedVersion).forEach(s => {
     s.items.forEach(([name,cat]) => {
       if (!existing.has(name.trim().toLowerCase())){ addItem(name,cat); existing.add(name.trim().toLowerCase()); added = true; }
@@ -491,12 +595,12 @@ async function load(){
 
   const existingMeals = new Set(state.meals.map(m => m.name.trim().toLowerCase()));
   MEAL_SEEDS.filter(s => s.v > state.mealSeedVersion).forEach(s => {
-    s.meals.forEach(([name, ingredients]) => {
-      if (!existingMeals.has(name.trim().toLowerCase())){ addMeal(name, ingredients); existingMeals.add(name.trim().toLowerCase()); added = true; }
+    s.meals.forEach(([name, ingredients, how]) => {
+      if (!existingMeals.has(name.trim().toLowerCase())){ addMeal(name, ingredients, how); existingMeals.add(name.trim().toLowerCase()); added = true; }
     });
     state.mealSeedVersion = s.v;
   });
-  if (added) save();
+  return added || before !== state.seedVersion + ":" + state.mealSeedVersion;
 }
 
 /* ---------- cloud sync ---------- */
@@ -544,6 +648,7 @@ function startSync(){
     lastCloudPayload = json;
     Object.assign(state, payload);
     localStorage.setItem(spaceStorageKey(), json);
+    if (applySeeds()) save();
     render();
   }, e => console.error("Sync error", e));
 }
@@ -701,6 +806,12 @@ function hostOf(url){
 }
 const LINK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9.5 14.5 14.5 9.5M8 16l-2.5 2.5a3 3 0 0 1-4.24-4.24L4 11.5M16 8l2.5-2.5a3 3 0 0 1 4.24 4.24L20.5 12" stroke-linecap="round"/></svg>';
 
+function howTo(m){
+  if (!m.steps || !m.steps.length) return "";
+  return '<details class="how"><summary>How to make it' + (m.time ? ' \u00b7 ' + esc(m.time) : '') + '</summary>' +
+    '<p class="how-cup">Serves 2.' + (m.cupboard ? ' From the cupboard: ' + esc(m.cupboard) + '.' : '') + '</p>' +
+    '<ol>' + m.steps.map(x => '<li>' + esc(x) + '</li>').join("") + '</ol></details>';
+}
 function renderRecipes(){
   let h = '<h1 class="weekdate" style="margin-bottom:6px">Recipes</h1>' +
           '<p class="hint">Meals you cook, and links you\u2019ve saved.</p>';
@@ -711,7 +822,7 @@ function renderRecipes(){
   if (state.meals.length){
     const gotIds = gotIn(iso(nowMonday()));
     const pantryNames = state.items.filter(i => gotIds.includes(i.id)).map(i => i.name);
-    state.meals.forEach(m => {
+    state.meals.slice().reverse().forEach(m => {
       const missing = m.ingredients.filter(ing => !ingredientInPantry(ing, pantryNames));
       const ready = missing.length === 0;
       h += '<div class="meal' + (ready ? ' ready' : '') + '">' +
@@ -723,7 +834,7 @@ function renderRecipes(){
            }).join("") + '</div>' +
            '<p class="meal-status' + (ready ? ' ready' : '') + '">' +
            (ready ? "You\u2019ve got everything for this." : "Missing: " + esc(missing.join(", "))) +
-           '</p></div>';
+           '</p>' + howTo(m) + '</div>';
     });
   } else {
     h += '<div class="empty"><p>No meals added yet.</p></div>';
@@ -775,12 +886,12 @@ function addItem(name, cat){
     name, cat: cat || "Other"
   });
 }
-function addMeal(name, ingredients){
+function addMeal(name, ingredients, how){
   name = name.trim();
   if (!name) return;
   const list = (Array.isArray(ingredients) ? ingredients : String(ingredients).split(","))
     .map(s => s.trim()).filter(Boolean);
-  state.meals.push({ id: Math.random().toString(36).slice(2,9), name, ingredients: list });
+  state.meals.push(Object.assign({ id: Math.random().toString(36).slice(2,9), name, ingredients: list }, how || {}));
 }
 function normIng(s){ return s.trim().toLowerCase().replace(/\(.*?\)/g, "").trim(); }
 function ingredientInPantry(ing, pantryNames){
