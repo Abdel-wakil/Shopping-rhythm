@@ -61,28 +61,45 @@ label.f>*{margin-top:6px;font-weight:400;font-size:16px}
 .note{color:var(--ink2);font-size:14px}
 
 /* cook */
-.cook{display:grid;grid-template-columns:312px minmax(0,1fr);min-height:calc(100vh - 64px)}
-.rail{background:var(--rail);padding:26px 24px 40px;position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto;display:flex;flex-direction:column;gap:26px}
-.rail h3{font-size:17px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cook{display:grid;grid-template-columns:clamp(350px,29vw,500px) minmax(0,1fr);min-height:calc(100vh - 64px)}
+.rail{scrollbar-width:thin;scrollbar-color:#B9C6DF transparent;background:var(--rail);padding:28px 30px 44px;position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto;display:flex;flex-direction:column;gap:28px}
+.rail h3{font-size:20px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .rail h3 output{color:var(--cobalt)}
 input[type=range]{width:100%;accent-color:var(--cobalt);height:28px;margin:0;cursor:pointer}
 .scale{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2)}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:3px}
 .seg button{border:0;background:none;border-radius:7px;padding:9px 4px;font-size:14px;font-weight:600}
 .seg button[aria-pressed=true]{background:var(--cobalt);color:#fff}
+.rail .chip{font-size:15px;padding:10px 14px}
+.rail .seg button{font-size:15px;padding:11px 4px}
+.rail .scale,.rail .note{font-size:14px}
+.kgroup{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.kgroup h4{margin:0;font:600 14px/1.25 var(--body);color:var(--ink2);padding-top:11px}
+.find{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.savedonly{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:0 14px;font-weight:600;font-size:15px;min-height:46px;display:flex;align-items:center;gap:7px}
+.savedonly svg{width:18px}
+.savedonly[aria-pressed=true]{background:var(--tomato);border-color:var(--tomato);color:#fff}
+.savedonly[aria-pressed=true] path{fill:#fff;stroke:#fff}
 .plain{border:0;background:none;padding:4px 0;color:var(--cobalt);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .main{padding:32px 36px 70px;min-width:0}
 .lead{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:26px;min-height:52px}
 .lead h1{font-size:clamp(27px,2.7vw,42px);font-weight:800;letter-spacing:-.015em}
 .lead .row{flex:none}
 .pmenu{display:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(206px,1fr));gap:28px 18px}
-.meal{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;min-width:0;border-radius:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px 18px}
+.card{position:relative;min-width:0}
+.heart{position:absolute;right:8px;top:8px;width:42px;height:42px;border:0;border-radius:50%;background:#fff;display:grid;place-items:center}
+.heart svg,.btn svg{width:21px;height:21px}
+.heart path,.btn path,.savedonly path{fill:none;stroke:var(--tomato);stroke-width:2;stroke-linejoin:round}
+.heart:hover path{fill:#F6B4A9}
+.heart[aria-pressed=true] path,.btn[aria-pressed=true] path{fill:var(--tomato)}
+.btn:has(svg){display:inline-flex;gap:8px;align-items:center}
+.meal{border:0;width:100%;background:none;padding:0;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;min-width:0;border-radius:18px}
 .tile{display:block;position:relative;border-radius:18px;padding:9% 9% 7%;background:var(--t)}
 .tile .dish{width:100%;height:auto;display:block;overflow:visible;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
 .meal:hover .dish{transform:rotate(9deg) scale(1.05)}
 .flag{position:absolute;left:10px;top:10px;background:#fff;border-radius:7px;padding:5px 9px;font-size:13px;font-weight:700;line-height:1.1}
-.flag.plan{left:auto;right:10px;background:var(--cobalt);color:#fff}
+.flag.plan{top:auto;bottom:10px;background:var(--cobalt);color:#fff}
 .meal b{display:block;font:700 18px/1.15 var(--head);margin-top:11px;text-wrap:balance}
 .meal .meta{display:block;font-size:14px;color:var(--ink2);margin-top:4px}
 .meal .need{display:block;font-size:14px;margin-top:2px;color:var(--tomato)}
@@ -162,7 +179,7 @@ button.it:hover{background:var(--rail)}
 .bulk{max-width:640px;display:grid;gap:12px;margin-top:34px;border-top:2px solid var(--line);padding-top:26px}
 .bulk h2{font-size:23px}.bulk .btn{justify-self:start}
 
-@media (max-width:1080px){.cook{grid-template-columns:270px minmax(0,1fr)}.main,.shop{padding-inline:24px}.shoptools{grid-template-columns:1fr}.shoptools .seg{min-width:0;max-width:640px}}
+@media (max-width:1150px){.cook{grid-template-columns:340px minmax(0,1fr)}.rail{padding-inline:22px}.kgroup{grid-template-columns:1fr;gap:6px}.kgroup h4{padding:0}.grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}.main,.shop{padding-inline:24px}.shoptools{grid-template-columns:1fr}.shoptools .seg{min-width:0;max-width:640px}}
 @media (max-width:820px){
   .top{flex-wrap:wrap;height:auto;padding:10px 16px 0;gap:8px 12px}
   .mark{font-size:18px}.acc{font-size:13px;gap:8px}.saved{display:none}.spacesel{max-width:94px;padding:7px}.signin-btn{padding:7px 10px}
@@ -175,7 +192,7 @@ button.it:hover{background:var(--rail)}
   .lead{align-items:flex-start;flex-direction:column;gap:14px;margin-bottom:20px;min-height:0}
   .grid,.lgrid{grid-template-columns:1fr 1fr;gap:22px 12px}
   .tile{border-radius:14px;padding:12% 8% 7%}.meal b{font-size:17px}
-  .flag{left:7px;top:7px;font-size:12px;padding:4px 7px}.flag.plan{right:7px}
+  .flag{left:7px;top:7px;font-size:12px;padding:4px 7px}.flag.plan{top:auto;bottom:7px}.heart{right:5px;top:5px}
   .linkform,.two{grid-template-columns:1fr}
   dialog,dialog.small{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;margin:0;border-radius:0}
   dialog.small{height:auto;margin-top:auto;border-radius:22px 22px 0 0}
@@ -454,8 +471,8 @@ const PROTEINS = ["Salmon","Chicken","Beef","Eggs","Tuna","No meat"];
 
 const blank = tab => ({items:[], checks:{}, recipes:[], meals:[], have:null, plan:{}, tab:tab || "cook", offset:0, seedVersion:0, mealSeedVersion:0});
 let state = blank();
-const NOFILTER = () => ({max:60, level:0, base:[], protein:[], kit:0});
-let filter = NOFILTER(), railOpen = false, onlyNeeded = false, editing = false, picks = new Set(), openMeal = null;
+const NOFILTER = () => ({q:"", fav:false, max:60, level:0, base:[], protein:[], kit:0});
+let filter = NOFILTER(), railOpen = false, onlyNeeded = false, editing = false, picks = new Set(), openMeal = null, sharedMeal = null;
 
 /* ---------- dates ---------- */
 function monday(d){
@@ -600,7 +617,12 @@ function setHave(id, on){
   state.have = [...s];
 }
 const norm = s => s.toLowerCase().replace(/\(.*?\)/g,"").trim();
-function sameFood(a, b){ a = norm(a); b = norm(b); return !!a && !!b && (a === b || a.includes(b) || b.includes(a)); }
+/* Whole words, plural or not: "Onion" is "Onions", "Chicken" is "Chicken breast", but "Oil" is not "Foil". */
+const words = s => norm(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(w => w.replace(/oes$/,"o").replace(/s$/,""));
+function sameFood(a, b){
+  a = words(a); b = words(b);
+  return !!a.length && !!b.length && (a.every(w => b.includes(w)) || b.every(w => a.includes(w)));
+}
 const itemsFor = ing => state.items.filter(i => sameFood(ing, i.name));
 function hasFood(ing){ const h = haveIds(); return itemsFor(ing).some(i => h.includes(i.id)); }
 function info(m){
@@ -614,7 +636,8 @@ const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
 const planned = key => (state.plan[key] || []).map(id => state.meals.find(m => m.id === id)).filter(Boolean);
 
 function matches(x, f){
-  return (f.max >= 60 || (x.min && x.min <= f.max)) && (!f.level || x.level === f.level) &&
+  const hay = (x.name + " " + x.ingredients.join(" ") + " " + x.base + " " + x.protein).toLowerCase();
+  return (!f.fav || x.fav) && f.q.toLowerCase().split(/\s+/).every(w => hay.includes(w)) && (f.max >= 60 || (x.min && x.min <= f.max)) && (!f.level || x.level === f.level) &&
     (!f.base.length || f.base.includes(x.base)) && (!f.protein.length || f.protein.includes(x.protein)) &&
     (f.kit === 0 || x.missing.length <= (f.kit === 1 ? 2 : 0));
 }
@@ -629,6 +652,7 @@ function shown(){
 /* ---------- render ---------- */
 const view = document.getElementById("view"), dlg = document.getElementById("dlg");
 const TICKSVG = '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.4 4.6 9 10 3.2" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.300A4.800 4.800 0 0 1 12 6.500a4.800 4.800 0 0 1 9.500 1.800C21.500 12 19 15.500 12 20.500Z"/></svg>';
 const pressed = b => ' aria-pressed="' + !!b + '"';
 const chip = (attr, val, on, text) => '<button class="chip" ' + attr + '="' + esc(val) + '"' + pressed(on) + '>' + esc(text || val) + '</button>';
 
@@ -641,13 +665,14 @@ function render(){
   if (state.tab === "shop") renderShop(); else renderCook();
   const r2 = document.querySelector(".rail"); if (r2) r2.scrollTop = y;
   if (keep){ const b = view.querySelector("[" + keep.name + '="' + CSS.escape(keep.value) + '"]'); if (b) b.focus({preventScroll:true}); }
-  if (dlg.open && openMeal) drawRecipe();
+  if (dlg.open && (openMeal || sharedMeal)) drawRecipe();
 }
 
 function timeWords(){ return filter.max >= 60 ? "Any time" : filter.max + " min or less"; }
 function renderCook(){
   const have = haveIds();
   view.innerHTML = '<div class="cook"><aside class="rail' + (railOpen ? ' open' : '') + '" aria-label="Filters">' +
+    '<section class="find"><input type="text" id="q" aria-label="Search meals" placeholder="Search a meal or ingredient" value="' + esc(filter.q) + '"><button class="savedonly" data-favonly' + pressed(filter.fav) + '>' + HEART + 'Saved</button></section>' +
     '<section><h3><label for="max">Time to make</label><output id="maxout">' + timeWords() + '</output></h3>' +
       '<input type="range" id="max" min="5" max="60" step="5" value="' + filter.max + '"><div class="scale"><span>5 min</span><span>30</span><span>Any</span></div></section>' +
     '<section><h3>What I have</h3><div class="seg">' + ["All meals","Almost","Ready now"].map((t,i) => '<button data-kit="' + i + '"' + pressed(filter.kit === i) + '>' + t + '</button>').join("") + '</div></section>' +
@@ -655,23 +680,26 @@ function renderCook(){
     '<section class="more"><h3>Difficulty</h3><div class="seg">' + ["Any"].concat(LEVELS.slice(1)).map((t,i) => '<button data-level="' + i + '"' + pressed(filter.level === i) + '>' + t + '</button>').join("") + '</div></section>' +
     '<section class="more"><h3>Made with</h3><div class="chips">' + BASES.map(b => chip("data-base", b, filter.base.includes(b))).join("") + '</div></section>' +
     '<section class="more"><h3>Protein</h3><div class="chips">' + PROTEINS.map(b => chip("data-protein", b, filter.protein.includes(b))).join("") + '</div></section>' +
-    '<section class="more kitchen"><h3>In my kitchen</h3><p class="note" style="margin-bottom:10px">Tap what you have at home. Things you tick off in Shop turn on by themselves.</p><div class="chips">' +
-      state.items.slice().sort((a,b) => AISLES.indexOf(a.cat) - AISLES.indexOf(b.cat)).map(i => chip("data-have", i.id, have.includes(i.id), i.name)).join("") + '</div></section>' +
+    '<section class="more kitchen"><h3>In my kitchen</h3><p class="note" style="margin-bottom:10px">Tap what you have at home. Things you tick off in Shop turn on by themselves.</p>' +
+      AISLES.filter(a => a !== "Household").map(a => {
+        const its = state.items.filter(i => i.cat === a || (a === "Other" && !AISLES.includes(i.cat)));
+        return its.length ? '<div class="kgroup"><h4>' + a + '</h4><div class="chips">' + its.map(i => chip("data-have", i.id, have.includes(i.id), i.name)).join("") + '</div></div>' : "";
+      }).join("") + '</section>' +
     '</aside><div class="main"><div class="lead"><h1 id="count" aria-live="polite"></h1><div class="row"><button class="btn butter" data-pick>Pick one for me</button><button class="btn soft" data-newmeal>Add a meal</button></div></div>' +
     '<div id="grid"></div>' + linksHtml() + '</div></div>';
   renderGrid();
 }
 function renderGrid(){
   const list = shown(), n = list.length;
-  document.getElementById("count").textContent = (n === 1 ? "1 meal" : n + " meals") + (filter.kit === 2 ? " you can make right now" : filter.kit === 1 ? (n === 1 ? " that needs" : " that need") + " 2 things or fewer" : filter.max < 60 ? " in " + filter.max + " minutes or less" : " to choose from");
+  document.getElementById("count").textContent = (n === 1 ? "1 " : n + " ") + (filter.fav ? "saved " : "") + (n === 1 ? "meal" : "meals") + (filter.kit === 2 ? " you can make right now" : filter.kit === 1 ? (n === 1 ? " that needs" : " that need") + " 2 things or fewer" : filter.max < 60 ? " in " + filter.max + " minutes or less" : filter.q.trim() ? " with \u201c" + filter.q.trim() + "\u201d" : filter.fav ? "" : " to choose from");
   const now = planned(thisKey()).map(m => m.id);
   document.getElementById("grid").innerHTML = n ? '<div class="grid">' + list.map(x =>
-    '<button class="meal t-' + (BASES.includes(x.base) ? x.base : "Other") + '" data-meal="' + x.id + '"><span class="tile">' + drawMeal(x.art) +
+    '<div class="card"><button class="meal t-' + (BASES.includes(x.base) ? x.base : "Other") + '" data-meal="' + x.id + '"><span class="tile">' + drawMeal(x.art) +
     (x.min ? '<span class="flag">' + x.min + ' min</span>' : '') + (now.includes(x.id) ? '<span class="flag plan">This week</span>' : '') + '</span>' +
     '<b>' + esc(x.name) + '</b>' + (x.level ? '<span class="meta">' + LEVELS[x.level] + (x.hands ? ', only ' + x.hands + ' min of work' : '') + '</span>' : '') +
-    (x.missing.length ? '<span class="need">Need ' + esc(x.missing.length > 2 ? x.missing.length + " things" : x.missing.map(lower).join(" and ")) + '</span>' : '<span class="need ok">You have everything</span>') + '</button>').join("") + '</div>'
+    (x.missing.length ? '<span class="need">Need ' + esc(x.missing.length > 2 ? x.missing.length + " things" : x.missing.map(lower).join(" and ")) + '</span>' : '<span class="need ok">You have everything</span>') + '</button><button class="heart" data-fav="' + x.id + '"' + pressed(x.fav) + ' aria-label="Save ' + esc(x.name) + '">' + HEART + '</button></div>').join("") + '</div>'
   : !state.meals.length ? '<div class="none"><h2>No meals here yet</h2><p>Start with the ' + LIB_NAMES.length + ' ready-made meals, or add your own.</p><button class="btn" data-starter>Add the ready-made meals</button></div>'
-  : '<div class="none"><h2>Nothing fits all of that</h2><p>' + (filter.kit ? 'Turn on what you have under In my kitchen, or show all meals.' : 'Give it more time or fewer filters.') + '</p><button class="btn" data-clear>Clear the filters</button></div>';
+  : '<div class="none"><h2>Nothing fits all of that</h2><p>' + (filter.fav && !state.meals.some(m => m.fav) ? 'Tap the heart on a meal to save it.' : filter.kit ? 'Turn on what you have under In my kitchen, or show all meals.' : 'Give it more time or fewer filters.') + '</p><button class="btn" data-clear>Clear the filters</button></div>';
 }
 
 function ytId(url){
@@ -690,8 +718,10 @@ function linksHtml(){
 
 /* ---------- one recipe ---------- */
 function drawRecipe(){
-  const m = state.meals.find(x => x.id === openMeal);
+  const own = state.meals.find(x => x.id === openMeal) || (sharedMeal && state.meals.find(x => x.name.trim().toLowerCase() === sharedMeal.name.trim().toLowerCase()));
+  const m = own || sharedMeal;
   if (!m){ dlg.close(); return; }
+  if (own) openMeal = own.id;
   const x = info(m), inPlan = planned(thisKey()).some(p => p.id === m.id);
   const body = dlg.querySelector(".rec-body"), y = body ? body.scrollTop : 0;
   dlg.className = "";
@@ -699,15 +729,56 @@ function drawRecipe(){
     m.ingredients.map(i => '<button data-ing="' + esc(i) + '"' + pressed(hasFood(i)) + '>' + esc(i) + '</button>').join("") + '</div></div>' +
     '<div class="rec-body"><div class="rec-head"><h2>' + esc(x.name) + '</h2><button class="x" data-close aria-label="Close">×</button></div>' +
     '<p class="facts">' + [x.min ? x.min + " minutes" + (x.hands ? ", only " + x.hands + " of them work" : "") : "", LEVELS[x.level], x.steps ? "Serves 2" : ""].filter(Boolean).join(". ") + '.</p>' +
-    '<div class="row" style="flex-wrap:wrap"><button class="btn' + (inPlan ? ' soft' : '') + '" data-plan="' + m.id + '">' + (inPlan ? "Remove from this week" : x.missing.length ? "Cook this week and add to shop" : "Cook this week") + '</button></div>' +
+    '<div class="row" style="flex-wrap:wrap">' + (!own ? '<button class="btn" data-keep>Save to my meals</button>' : '<button class="btn' + (inPlan ? ' soft' : '') + '" data-plan="' + m.id + '">' + (inPlan ? "Remove from this week" : x.missing.length ? "Cook this week and add to shop" : "Cook this week") + '</button><button class="btn soft" data-fav="' + m.id + '"' + pressed(m.fav) + '>' + HEART + (m.fav ? "Saved" : "Save") + '</button><button class="btn soft" data-share="' + m.id + '">Send to someone</button>') + '</div><p class="note" id="sharemsg" role="status" style="margin-top:8px"></p>' +
     (x.steps && x.steps.length ? '<ol>' + x.steps.map(s => '<li>' + esc(s) + '</li>').join("") + '</ol>' : '<p style="margin:22px 0">No steps saved for this one.</p>') +
     (x.cupboard ? '<p class="cup"><strong>From the cupboard:</strong> ' + esc(x.cupboard) + '.</p>' : '') +
-    '<button class="btn danger" data-delmeal="' + m.id + '" style="margin-top:14px">Delete this meal</button></div></div>';
+    (own ? '<button class="btn danger" data-delmeal="' + m.id + '" style="margin-top:14px">Delete this meal</button>' : '') + '</div></div>';
   const b = dlg.querySelector(".rec-body"); if (b) b.scrollTop = y;
 }
-function showMeal(id){ openMeal = id; drawRecipe(); if (!dlg.open) dlg.showModal(); }
+/* ---------- sending a recipe ----------
+   Ready-made meals travel by name. Your own travel inside the link itself, so
+   nothing else on your list is shared and nobody has to sign in. */
+const b64 = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")), c => c.charCodeAt(0)));
+function shareLink(m){
+  const base = location.origin + location.pathname, lib = LIB_NAMES.find(n => n.toLowerCase() === m.name.trim().toLowerCase());
+  if (lib) return base + "#meal=" + lib.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  const x = info(m);
+  return base + "#recipe=" + b64(JSON.stringify({name:m.name, ingredients:m.ingredients, min:x.min, level:x.level, base:x.base, protein:x.protein, steps:x.steps || []}));
+}
+function readLink(){
+  const h = location.hash;
+  try{
+    if (h.startsWith("#meal=")){
+      const n = LIB_NAMES.find(n => shareLink({name:n}).split("#meal=")[1] === h.slice(6));
+      return n ? {id:"", name:n, ingredients:LIBRARY[n].ing} : null;
+    }
+    if (h.startsWith("#recipe=")){
+      const d = JSON.parse(unb64(h.slice(8))), txt = (v, n) => String(v == null ? "" : v).trim().slice(0, n), arr = (v, n, len) => (Array.isArray(v) ? v : []).slice(0, n).map(s => txt(s, len)).filter(Boolean);
+      const m = {id:"", name:txt(d.name,120), ingredients:arr(d.ingredients,40,60), min:Math.min(600, Math.max(0, Math.round(+d.min) || 0)), level:[1,2,3].includes(d.level) ? d.level : 0, base:BASES.includes(d.base) ? d.base : "Other", protein:PROTEINS.includes(d.protein) ? d.protein : ""};
+      const steps = arr(d.steps,40,600); if (steps.length) m.steps = steps;
+      return m.name && m.ingredients.length ? m : null;
+    }
+  }catch(e){ console.error("Could not read the recipe link", e); }
+  return null;
+}
+function openLink(){
+  const m = readLink(); if (!m) return;
+  if (dlg.open) dlg.close();
+  sharedMeal = m; openMeal = null; drawRecipe(); if (!dlg.open) dlg.showModal();
+}
+async function sendMeal(m){
+  const url = shareLink(m), say = t => { const el = document.getElementById("sharemsg"); if (el) el.textContent = t; };
+  if (navigator.share && matchMedia("(pointer:coarse)").matches){
+    try{ await navigator.share({title:m.name, text:"Recipe: " + m.name, url}); return; }
+    catch(e){ if (e.name === "AbortError") return; }
+  }
+  try{ await navigator.clipboard.writeText(url); say("Link copied. Paste it in a message. They can open it without signing in."); }
+  catch(e){ prompt("Copy this link:", url); }
+}
+function showMeal(id){ sharedMeal = null; openMeal = id; drawRecipe(); if (!dlg.open) dlg.showModal(); }
 function showForm(){
-  openMeal = null; picks = new Set(); dlg.className = "small";
+  openMeal = null; sharedMeal = null; picks = new Set(); dlg.className = "small";
   const opt = (a, v) => a.map((t,i) => '<option value="' + (v ? i + 1 : t) + '">' + t + '</option>').join("");
   dlg.innerHTML = '<div class="form"><div class="rec-head"><h2>Add a meal</h2><button class="x" data-close aria-label="Close">×</button></div>' +
     '<label class="f">Name<input type="text" id="mname"></label><div class="two"><label class="f">Minutes<input type="number" id="mmin" min="1" max="600" value="20"></label>' +
@@ -796,6 +867,10 @@ document.addEventListener("click", e => {
     const steps = val("msteps").split("\n").map(s => s.trim()).filter(Boolean); if (steps.length) m.steps = steps;
     addMeal(m); filter = NOFILTER(); dlg.close(); done();
   }
+  else if (has("favonly")){ filter.fav = !filter.fav; render(); }
+  else if (has("fav")){ const m = state.meals.find(x => x.id === d.fav); if (m){ m.fav = !m.fav; done(); } }
+  else if (has("share")){ const m = state.meals.find(x => x.id === d.share); if (m) sendMeal(m); }
+  else if (has("keep")){ if (sharedMeal){ const {id, ...m} = sharedMeal; addMeal(Object.assign(m, {fav:true})); done(); } }
   else if (has("ing")){
     const its = itemsFor(d.ing), on = hasFood(d.ing);
     if (!its.length) its.push(addItem(d.ing, "Other"));
@@ -837,6 +912,7 @@ document.addEventListener("click", e => {
   else if (has("dellink")){ state.recipes = state.recipes.filter(r => r.id !== d.dellink); done(); }
 });
 document.addEventListener("input", e => {
+  if (e.target.id === "q"){ filter.q = e.target.value; renderGrid(); return; }
   if (e.target.id !== "max") return;
   filter.max = +e.target.value;
   document.getElementById("maxout").textContent = timeWords();
@@ -857,12 +933,16 @@ document.addEventListener("keydown", e => {
   const go = {newname:"[data-add]", rurl:"[data-addlink]", rtitle:"[data-addlink]", mname:"[data-savemeal]"}[e.target.id];
   if (e.key === "Enter" && go) document.querySelector(go).click();
 });
-dlg.addEventListener("close", () => { openMeal = null; });
+dlg.addEventListener("close", () => {
+  openMeal = null; sharedMeal = null;
+  if (/^#(meal|recipe)=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+});
+addEventListener("hashchange", openLink);
 
 checkJoinLink();
 renderAccount();
 renderSpaceSwitcher();
-load().then(render);
+load().then(() => { render(); openLink(); });
 </script>
 </body>
 </html>
